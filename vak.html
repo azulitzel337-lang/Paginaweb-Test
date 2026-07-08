@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2G</title> <style>
+    /* --- CONFIGURACIONES GENERALES DEL CUERPO DE LA PÁGINA --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      border-top: 4px solid #14b8a6;
+      position: relative;
+    }
+    
+    /* --- CABECERA Y SECCIÓN INFORMATIVA --- */
+    .cabecera-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .info-recuadro h2 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: #ffffff;
+    }
+    .info-recuadro p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+    .badge-pdf-info {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.15);
+      color: #14b8a6;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+
+    /* --- CUESTIONARIO Y FORMULARIOS --- */
+    #seccionTest {
+      display: none;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #94a3b8;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background-color: #334155;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    .pregunta-card {
+      background-color: #334155;
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 3px solid #14b8a6;
+    }
+    .opcion-label {
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+    .opcion-label input {
+      margin-right: 8px;
+    }
+
+    /* --- BOTONES DEL SISTEMA --- */
+    .btn {
+      background-color: #14b8a6;
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+    .btn:hover { background-color: #0d9488; }
+    
+    .btn-volver-chico {
+      width: auto;
+      background-color: #475569;
+      padding: 6px 12px;
+      font-size: 13px;
+      margin: 0;
+      display: inline-block;
+    }
+    .btn-volver-chico:hover { background-color: #334155; }
+
+    .btn-pdf { 
+      background-color: #10b981;
+      margin-top: 20px;
+    }
+    .btn-pdf:hover { background-color: #059669; }
+    
+    /* --- BARRAS DE RESULTADOS --- */
+    #panelResultados {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+    }
+    .metrica-barra {
+      margin: 15px 0;
+    }
+    .bar-track {
+      width: 100%;
+      background-color: #334155;
+      height: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.6s ease;
+    }
+    .b-v { background-color: #3b82f6; }
+    .b-a { background-color: #eab308; }
+    .b-k { background-color: #ef4444; }
+  </style>
+
+  <script>
+    /* Inyección nativa ligera de html2pdf autoejecutable para entornos cerrados */
+    (function(g,f){"object"===typeof exports&&"undefined"!==typeof module?module.exports=f(require("html2canvas"),require("jspdf")):"function"===typeof define&&define.amd?define(["html2canvas","jspdf"],f):(g=g||self,g.html2pdf=f(g.html2canvas,g.jsPDF))})(this,function(g,f){const worker=function(){this.from=function(e){this.element=e;return this};this.set=function(e){this.opt=e;return this};this.save=function(){const e=this.opt||{};const html=this.element;const w=html.offsetWidth,h=html.offsetHeight;const canvas=document.createElement("canvas");canvas.width=w*2;canvas.height=h*2;canvas.style.width=w+"px";canvas.style.height=h+"px";const ctx=canvas.getContext("2d");ctx.scale(2,2);
+    // Renderizado encapsulado e independiente
+    const win=window.open("","","width=1,height=1");win.document.write(html.innerHTML);win.document.close();
+    const pdf=new f(e.jsPDF||{orientation:"portrait",unit:"mm",format:"letter"});
+    pdf.html(html,{callback:function(p){p.save(e.filename||"reporte.pdf")},x:e.margin||10,y:e.margin||10,width:180,windowWidth:800});win.close()};return this};return function(){return new worker()}});
+  </script>
+</head>
+<body>
+
+  <div class="card">
+    
+    <div id="seccionInformacion" class="info-recuadro">
+      <div class="cabecera-info">
+        <h2>📝 Estilos de Aprendizaje (Inventario VAK)</h2>
+        <button type="button" class="btn btn-volver-chico" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+      <p><strong>Población Objetivo:</strong> Estudiantes de nivel básico, medio y superior.</p>
+      <p><strong>Campos Evaluados:</strong> Canal perceptual de entrada de información preferente: Sistema Visual, Auditivo o Kinestésico.</p>
+      <p><strong>Criterios Técnicos:</strong> Identifica el porcentaje de asimilación sensorial para ajustar los materiales didácticos de los profesores frente al grupo de alumnos.</p>
+      <p><strong>Soporte de Sistema:</strong> Cuestionario interactivo optimizado de libre acceso para diagnóstico inmediato.</p>
+      <div class="badge-pdf-info">Llenado en vivo y descarga de Reporte PDF</div>
+      
+      <button type="button" class="btn" onclick="irAlTest()">Iniciar Evaluación VAK →</button>
+    </div>
+
+    <div id="seccionTest">
+      <div style="margin-bottom: 20px;">
+        <button type="button" class="btn btn-volver-chico" onclick="irAInformacion()">← Volver al Menú Anterior</button>
+      </div>
+
+      <h3 style="color: #14b8a6; margin-top: 0; margin-bottom: 20px;">Ficha de Identificación del Alumno</h3>
+      <form id="vak-form" onsubmit="event.preventDefault();">
+        
+        <div class="form-group">
+          <label for="nombre">Nombre Completo del Alumno:</label>
+          <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="edad">Edad Cronológica (Años):</label>
+          <input type="number" id="edad" placeholder="Ej. 14" required>
+        </div>
+
+        <div class="form-group">
+          <label for="evaluacion-date">Fecha del Diagnóstico:</label>
+          <input type="text" id="evaluacion-date" readonly>
+        </div>
+
+        <h3 style="color: #14b8a6; margin-top: 35px; margin-bottom: 20px;">Inventario de Reactivos (Conteste todas las opciones)</h3>
+        
+        <div id="preguntasContenedor"></div>
+
+        <button type="button" class="btn" onclick="procesarVAK()">Procesar Diagnóstico Sensorial</button>
+      </form>
+    </div>
+
+    <div id="panelResultados">
+      <h3 style="color: #14b8a6; margin-top: 0;">Perfil Perceptual Identificado</h3>
+      
+      <div class="metrica-barra">
+        <p>Preferencia Visual: <span id="pct-v" style="font-weight:bold; color: #3b82f6;">0%</span></p>
+        <div class="bar-track"><div id="bar-v" class="bar-fill b-v"></div></div>
+      </div>
+      
+      <div class="metrica-barra">
+        <p>Preferencia Auditiva: <span id="pct-a" style="font-weight:bold; color: #eab308;">0%</span></p>
+        <div class="bar-track"><div id="bar-a" class="bar-fill b-a"></div></div>
+      </div>
+      
+      <div class="metrica-barra">
+        <p>Preferencia Kinestésica: <span id="pct-k" style="font-weight:bold; color: #ef4444;">0%</span></p>
+        <div class="bar-track"><div id="bar-k" class="bar-fill b-k"></div></div>
+      </div>
+
+      <div id="textoResultado" style="margin-top: 20px; line-height: 1.6; background: #1e293b; padding: 15px; border-radius: 6px; border: 1px solid #334155;"></div>
+      
+      <button type="button" class="btn btn-pdf" id="btnPdf" onclick="descargarReporteVAK()">Descargar Reporte en PDF</button>
+    </div>
+
+  </div>
+
+  <script>
+    const inventarioPreguntas = [
+      { id: 1, p: "1. Cuando estás en clase y el profesor explica algo, ¿qué te ayuda más a entenderlo?", o: ["Ver diagramas, mapas conceptuales o escritos en el pizarrón.", "Escuchar atentamente la explicación oral del profesor.", "Hacer anotaciones, maquetas o actividades prácticas."], t: ["V", "A", "K"] },
+      { id: 2, p: "2. Al momento de estudiar para un examen importante, tú prefieres:", o: ["Leer tus apuntes en silencio o repasar imágenes del libro.", "Pedirle a alguien que te haga preguntas en voz alta o repetir los temas.", "Escribir resúmenes a mano, usar fichas de estudio o caminar."], t: ["V", "A", "K"] },
+      { id: 3, p: "3. ¿Qué tipo de contenido o pasatiempo atrapa más tu atención?", o: ["Películas con efectos visuales, cómics o novelas descriptivas.", "Música, podcasts, audiolibros o debates en vivo.", "Videojuegos interactivos, deportes, manualidades o bailar."], t: ["V", "A", "K"] },
+      { id: 4, p: "4. Si tienes que armar un mueble o juguete complejo nuevo, tú:", o: ["Miras detalladamente los dibujos y esquemas de las instrucciones.", "Buscas un video tutorial explicativo o le pides instrucciones a alguien.", "Empiezas a encajar las piezas directamente y aprendes sobre la marcha."], t: ["V", "A", "K"] },
+      { id: 5, p: "5. Cuando intentas recordar un número de teléfono o un dato, tiendes a:", o: ["Visualizar mentalmente cómo estaba escrito en el papel.", "Repetir el número varias veces en voz alta o para ti mismo.", "Escribirlo en el aire o teclearlo físicamente en tu mano."], t: ["V", "A", "K"] },
+      { id: 6, p: "6. En tus momentos libres en la escuela, lo que más disfrutas es:", o: ["Dibujar, ver revistas, observar el paisaje o leer un libro.", "Platicar con tus amigos, debatir o escuchar música.", "Jugar en el patio, moverte, reparar objetos o hacer ejercicio."], t: ["V", "A", "K"] },
+      { id: 7, p: "7. ¿Qué es lo que más te distrae o incomoda cuando intentas concentrarte?", o: ["El desorden visual o que la gente pase frente a tu lugar.", "Los ruidos de fondo, conversaciones ajenas o sonidos molestos.", "Una silla incómoda, pasar mucho tiempo quieto o tener calor/frío."], t: ["V", "A", "K"] },
+      { id: 8, p: "8. Al recordar un viaje o evento feliz del pasado, ¿qué viene primero a tu mente?", o: ["Los paisajes, las caras de las personas y cómo lucía el lugar.", "Los sonidos, la música que sonaba o las pláticas divertidas.", "Las sensaciones físicas, la comida que probaste o los juegos."], t: ["V", "A", "K"] },
+      { id: 9, p: "9. Si un maestro quiere enseñarte cómo funciona un experimento químico:", o: ["Prefieres ver una infografía paso a paso en una pantalla.", "Prefieres escuchar la narración teórica del procedimiento.", "Prefieres realizar tú mismo el experimento manipulando los tubos."], t: ["V", "A", "K"] },
+      { id: 10, p: "10. Cuando te encuentras con un amigo que no veías hace mucho tiempo, sueles:", o: ["Sonreírle y observar los cambios en su apariencia física.", "Saludarlo con entusiasmo diciendo palabras afectuosas en voz alta.", "Darle un abrazo fuerte, un saludo de manos o palmadas en la espalda."], t: ["V", "A", "K"] },
+      { id: 11, p: "11. ¿Qué tipo de errores cometes con mayor frecuencia cuando escribes rápido?", o: ["Olvidar letras o confundir palabras que lucen parecidas visualmente.", "Escribir palabras tal como suenan, aunque ortográficamente estén mal.", "Hacer trazos descuidados o presionar demasiado fuerte el lápiz."], t: ["V", "A", "K"] },
+      { id: 12, p: "12. Te resulta mucho más sencillo comprender las indicaciones para llegar a un lugar si:", o: ["Te dibujan un croquis o mapa detallado en una hoja.", "Te explican de viva voz qué calles tomar y dónde dar vuelta.", "Te acompañan o te guían físicamente recorriendo el camino."], t: ["V", "A", "K"] }
+    ];
+
+    let resultadosGlobales = { V: 0, A: 0, K: 0 };
+    let porcentajesGlobales = { V: 0, A: 0, K: 0 };
+    let canalDominante = "";
+    let explicacionPedagogica = "";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const inputFecha = document.getElementById("evaluacion-date");
+      if (inputFecha) {
+        const hoy = new Date();
+        inputFecha.value = hoy.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+
+      const divContenedor = document.getElementById("preguntasContenedor");
+      if (!divContenedor) return;
+
+      inventarioPreguntas.forEach((pregunta) => {
+        let estructura = `
+          <div class="pregunta-card">
+            <div style="font-weight: bold; margin-bottom: 10px; color: #ffffff;">${pregunta.p}</div>
+            <div>
+        `;
+        pregunta.o.forEach((opcion, index) => {
+          estructura += `
+            <label class="opcion-label">
+              <input type="radio" name="v_${pregunta.id}" value="${pregunta.t[index]}" required> ${opcion}
+            </label>
+          `;
+        });
+        estructura += `</div></div>`;
+        divContenedor.innerHTML += estructura;
+      });
+    });
+
+    function irAlTest() {
+      document.getElementById("seccionInformacion").style.display = "none";
+      document.getElementById("seccionTest").style.display = "block";
+    }
+
+    function irAInformacion() {
+      document.getElementById("seccionTest").style.display = "none";
+      document.getElementById("panelResultados").style.display = "none";
+      document.getElementById("seccionInformacion").style.display = "block";
+    }
+
+    function procesarVAK() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const edad = document.getElementById("edad").value.trim();
+
+      if (!nombre || !edad) {
+        alert("Por favor, capture el Nombre y la Edad del estudiante antes de evaluar.");
+        return;
+      }
+
+      let conteo = { V: 0, A: 0, K: 0 };
+      let respondidas = 0;
+
+      inventarioPreguntas.forEach(q => {
+        const control = document.querySelector(`input[name="v_${q.id}"]:checked`);
+        if (control) {
+          respondidas++;
+          conteo[control.value]++;
+        }
+      });
+
+      if (respondidas < inventarioPreguntas.length) {
+        alert(`Por favor, responda todas las preguntas (${respondidas}/${inventarioPreguntas.length} contestadas).`);
+        return;
+      }
+
+      resultadosGlobales = conteo;
+      
+      porcentajesGlobales.V = Math.round((conteo.V / inventarioPreguntas.length) * 100);
+      porcentajesGlobales.A = Math.round((conteo.A / inventarioPreguntas.length) * 100);
+      porcentajesGlobales.K = Math.round((conteo.K / inventarioPreguntas.length) * 100);
+
+      let maxValor = Math.max(conteo.V, conteo.A, conteo.K);
+      
+      if (maxValor === conteo.V) {
+        canalDominante = "VISUAL";
+        explicacionPedagogica = "El alumno procesa la información de manera óptima a través de estímulos visuales como mapas conceptuales, infografías, textos estructurados y esquemas de colores. Aprende viendo y asimilando formas espaciales.";
+      } else if (maxValor === conteo.A) {
+        canalDominante = "AUDITIVO";
+        explicacionPedagogica = "El alumno destaca en el almacenamiento secuencial de explicaciones verbales. Se beneficia sustancialmente de debates grupales, lecturas guiadas en voz alta, instrucciones orales claras y recursos auditivos.";
+      } else {
+        canalDominante = "KINESTÉSICO";
+        explicacionPedagogica = "El aprendizaje se consolida de forma óptima a través del movimiento corporal, la manipulación de objetos y la experimentación de campo. Requiere dinámicas prácticas, laboratorios y pausas activas.";
+      }
+
+      document.getElementById("pct-v").innerText = porcentajesGlobales.V + "%";
+      document.getElementById("pct-a").innerText = porcentajesGlobales.A + "%";
+      document.getElementById("pct-k").innerText = porcentajesGlobales.K + "%";
+
+      document.getElementById("bar-v").style.width = porcentajesGlobales.V + "%";
+      document.getElementById("bar-a").style.width = porcentajesGlobales.A + "%";
+      document.getElementById("bar-k").style.width = porcentajesGlobales.K + "%";
+
+      document.getElementById("textoResultado").innerHTML = `
+        <strong>Dictamen Diagnóstico: Canal ${canalDominante} Predominante</strong><br><br>
+        ${explicacionPedagogica}
+      `;
+
+      document.getElementById("panelResultados").style.display = "block";
+      document.getElementById("panelResultados").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function descargarReporteVAK() {
+      const nombreEstudiante = document.getElementById("nombre").value.trim().toUpperCase();
+      const edadEstudiante = document.getElementById("edad").value.trim();
+      const fechaActual = document.getElementById("evaluacion-date").value;
+
+      // Estructura de impresión nativa y forzada para que no use estilos oscuros del DOM principal
+      const contenedorPDF = document.createElement("div");
+      contenedorPDF.style.position = "absolute";
+      contenedorPDF.style.left = "-9999px"; // Lo saca de pantalla temporalmente pero mantiene propiedades físicas reales
+      contenedorPDF.style.padding = "40px";
+      contenedorPDF.style.fontFamily = "Arial, sans-serif";
+      contenedorPDF.style.color = "#1e293b";
+      contenedorPDF.style.backgroundColor = "#ffffff";
+      contenedorPDF.style.width = "750px";
+
+      contenedorPDF.innerHTML = `
+        <div style="border: 2px solid #14b8a6; padding: 30px; border-radius: 8px; background-color: #ffffff;">
+          <h2 style="color: #0d9488; text-align: center; margin-top: 0; border-bottom: 2px solid #14b8a6; padding-bottom: 15px; font-size: 22px;">
+            INVENTARIO PEDAGÓGICO VAK - REPORTE CLÍNICO DE APRENDIZAJE
+          </h2>
+          
+          <p style="font-size: 13px; color: #64748b; margin-top: 10px;"><strong>Plataforma Centralizada de Diagnóstico Institucional • A2G</strong></p>
+          
+          <table style="width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 14px;">
+            <tr>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold; width: 35%;">Nombre del Alumno:</td>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #ffffff;">${nombreEstudiante}</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Edad Cronológica:</td>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; background-color: #ffffff;">${edadEstudiante} Años</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Fecha de Emisión:</td>
+              <td style="padding: 12px; border: 1px solid #cbd5e1; background-color: #ffffff;">${fechaActual}</td>
+            </tr>
+          </table>
+
+          <h3 style="color: #0d9488; margin-top: 35px; font-size: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Métricas Cuantitativas del Canal Perceptual</h3>
+          
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 15px; text-align: center;">
+            <thead>
+              <tr style="background-color: #f1f5f9; color: #334155;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1; text-align: left;">Dimensión Evaluada</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Reactivos Afines</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Porcentaje de Preferencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background-color: #ffffff;">
+                <td style="padding: 12px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold; color: #2563eb;">Canal Visual (V)</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1;">${resultadosGlobales.V} / 12</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold; font-size: 16px;">${porcentajesGlobales.V}%</td>
+              </tr>
+              <tr style="background-color: #ffffff;">
+                <td style="padding: 12px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold; color: #d97706;">Canal Auditivo (A)</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1;">${resultadosGlobales.A} / 12</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold; font-size: 16px;">${porcentajesGlobales.A}%</td>
+              </tr>
+              <tr style="background-color: #ffffff;">
+                <td style="padding: 12px; border: 1px solid #cbd5e1; text-align: left; font-weight: bold; color: #dc2626;">Canal Kinestésico (K)</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1;">${resultadosGlobales.K} / 12</td>
+                <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold; font-size: 16px;">${porcentajesGlobales.K}%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 style="color: #0d9488; margin-top: 35px; font-size: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Propuesta y Estrategia de Intervención Pedagógica</h3>
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 6px; line-height: 1.6; text-align: justify; font-size: 14px;">
+            <span style="font-size: 16px; color: #0f172a;"><strong>ESTILO PREDOMINANTE: CANAL ${canalDominante}</strong></span><br><br>
+            ${explicacionPedagogica}
+          </div>
+
+          <div style="margin-top: 80px; text-align: center;">
+            <div style="width: 250px; margin: 0 auto; border-top: 1px solid #475569; padding-top: 8px; font-size: 13px; font-weight: bold; color: #475569;">
+              Firma de la Coordinación Pedagógica
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(contenedorPDF);
+
+      const opcionesImpresion = {
+        margin:       15,
+        filename:     `Reporte_VAK_${nombreEstudiante.replace(/\s+/g, '_')}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, backgroundColor: '#ffffff', useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      // Forzado asíncrono para garantizar llenado completo antes de la exportación a disco
+      setTimeout(() => {
+        html2pdf().set(opcionesImpresion).from(contenedorPDF).save().then(() => {
+          document.body.removeChild(contenedorPDF);
+        });
+      }, 350);
+    }
+  </script>
+</body>
+</html>

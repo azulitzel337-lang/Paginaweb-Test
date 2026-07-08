@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2G</title>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       ESTILOS BASE DE LA INTERFAZ DE USUARIO (MODO OSCURO)
+       ========================================================================== */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #1e293b;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      position: relative;
+      color: #ffffff;
+      border-left: 6px solid #ef4444;
+    }
+    
+    .cabecera-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .title-area h2 {
+      font-size: 1.75rem;
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .title-area small {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .info-body p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin: 14px 0;
+    }
+
+    .badge-pdf-info {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin: 15px 0 25px 0;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    #seccionConfiguracion {
+      display: none;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #ffffff;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #ef4444;
+    }
+
+    .btn-action {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .btn-action:hover {
+      background-color: #1e293b;
+      border-color: #ef4444;
+    }
+
+    /* BOTÓN VOLVER CON ALINEACIÓN HORIZONTAL PERFECTA Y DIRECCIÓN CORRECTA */
+    .btn-volver {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-volver:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-config-submit {
+      background-color: #ef4444;
+      border: none;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    .btn-config-submit:hover { background-color: #dc2626; }
+
+    .btn-pdf {
+      background-color: #10b981;
+      border: none;
+      justify-content: center;
+      margin-top: 25px;
+    }
+    .btn-pdf:hover { background-color: #059669; }
+
+    #panelResultados {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+    }
+
+    .resultado-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .resultado-titulo {
+      font-weight: bold;
+      color: #ef4444;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      border-left: 4px solid #ef4444;
+      padding-left: 10px;
+    }
+
+    .resultado-descripcion {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      text-align: justify;
+    }
+  </style>
+
+  <script>
+    (function(g,f){"object"===typeof exports&&"undefined"!==typeof module?module.exports=f(require("html2canvas"),require("jspdf")):"function"===typeof define&&define.amd?define(["html2canvas","jspdf"],f):(g=g||self,g.html2pdf=f(g.html2canvas,g.jsPDF))})(this,function(g,f){const worker=function(){this.from=function(e){this.element=e;return this};this.set=function(e){this.opt=e;return this};this.save=function(){const e=this.opt||{};const html=this.element;const win=window.open("","","width=1,height=1");win.document.write(html.innerHTML);win.document.close();
+    const pdf=new f(e.jsPDF||{orientation:"portrait",unit:"mm",format:"letter"});
+    pdf.html(html,{callback:function(p){p.save(e.filename||"documento_A2G.pdf")},x:e.margin||0,y:e.margin||0,width:215.9,windowWidth:800});win.close()};return this};return function(){return new worker()}});
+  </script>
+</head>
+<body>
+
+  <div class="card">
+    
+    <div id="seccionInformacion" class="info-body">
+      <div class="cabecera-info">
+        <div class="title-area">
+          <h2>📊 Diseñador de Sistemas de Evaluación Educativa</h2>
+          <small>(Modelos de Evidencia y Validación del Aprendizaje)</small>
+        </div>
+        <button type="button" class="btn-volver" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+      
+      <p><strong>Población Objetivo:</strong> Evaluadores educativos, diseñadores de reactivos institucionales y comités de acreditación escolar.</p>
+      <p><strong>Campos Evaluados:</strong> Instrumentos de evaluación formativa, alineación taxonomífica cognitiva y matrices de retroalimentación constructiva.</p>
+      <p><strong>Criterios Técnicos:</strong> Configuración adaptativa para el diseño de rúbricas socioformativas, exámenes estandarizados y portafolios digitales con base en evidencias.</p>
+      <p><strong>Soporte de Sistema:</strong> Interfaz interactiva de procesamiento profundo con exportación de resultados y generación de formatos e instrumentos pedagógicos reproducibles en blanco.</p>
+      
+      <div class="badge-pdf-info">Módulo de Evaluación - Descarga Formato PDF con Instrumentos y Plantillas en Blanco</div>
+      
+      <button type="button" class="btn-action" onclick="irAlConfigurador()">
+        <span>Configurar Sistema de Evaluación</span> <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div id="seccionConfiguracion">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #334155; padding-bottom: 15px;">
+        <h3 style="margin: 0; color: #ffffff; font-size: 1.3rem;">Ficha de Estructuración Evaluativa</h3>
+        <button type="button" class="btn-volver" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+
+      <form id="evaluacion-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="evaluador">Nombre del Evaluador Académico / Diseñador Técnico:</label>
+          <input type="text" id="evaluador" placeholder="Ej. Mtra. Berenice Sandoval Guerrero" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="programa">Programa Educativo / Asignatura a Evaluar:</label>
+          <input type="text" id="programa" placeholder="Ej. Seminario de Evaluación del Aprendizaje Contemporáneo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha-evaluacion">Fecha de Validación del Sistema:</label>
+          <input type="text" id="fecha-evaluacion" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="instrumento">1. Instrumentos de Enfoque Formativo y Sumativo:</label>
+          <select id="instrumento">
+            <option value="RUB">Rúbricas Socioformativas Analíticas (Matrices descriptivas por niveles de logro experto)</option>
+            <option value="POR">Portafolio de Evidencias Digitales (Compilación reflexiva y evolutiva del aprendizaje)</option>
+            <option value="EST">Pruebas Estandarizadas por Criterios (Reactivos estructurados con justificación conceptual)</option>
+            <option value="OBS">Registros de Observación y Diarios de Campo (Medición procedimental in situ en talleres)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="taxonomia">2. Alignment Taxonómica Cognitiva Requerida:</label>
+          <select id="taxonomia">
+            <option value="BLO">Taxonomía de Bloom Revisada (Nivelación jerárquica desde recordar hasta crear)</option>
+            <option value="MAR">Taxonomía de Marzano y Kendall (Sistemas cognitivo, metacognitivo y self-system)</option>
+            <option value="SOL">Modelo Taxonómico SOLO (Estructura del resultado del aprendizaje observado)</option>
+            <option value="TOB">Socioformación Tobón (Resolución de problemas del contexto mediante proyectos vivos)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="feedback">3. Mecanismos de Retroalimentación y Devolución:</label>
+          <select id="feedback">
+            <option value="SAN">Modelo Sándwich Constructivo (Elogio específico, área de mejora y plan de acción formal)</option>
+            <option value="FOW">Feedforward Orientado al Futuro (Instrucciones predictivas para el siguiente entregable)</option>
+            <option value="COE">Coevaluación Regulada entre Pares (Juicios de valor horizontales guiados por matrices)</option>
+            <option value="CRE">Auditoría Clínica Descriptiva (Análisis pormenorizado de errores lógicos sin penalización inicial)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-action btn-config-submit" onclick="generarSistemaEvaluacion()">
+          <span>Generar Estructura de Evaluación</span> <span>⚙️</span>
+        </button>
+      </form>
+    </div>
+
+    <div id="panelResultados">
+      <h3 style="color: #ef4444; margin-top: 0; margin-bottom: 20px; font-size: 1.4rem; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+        Lineamientos Técnicos de Evaluación Obtenidos
+      </h3>
+      <div id="contenedorPropuestas"></div>
+      <button type="button" class="btn-action btn-pdf" id="btnPdf" onclick="descargarEvaluacionPDF()">
+        <span>Documento completo</span> <span>📥</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       BANCO DE DATOS PEDAGÓGICOS (DICCIONARIO DE ESTRATEGIAS)
+       ========================================================================== */
+    const catalogoEvaluacion = {
+      RUB: [
+        { t: "Rúbricas: Diseño de Descriptores Operativos Graduados", d: "Estructurar matrices e indicadores de evaluación donde cada nivel de logro (Pre-formal, Receptivo, Resolutivo, Autónomo y Estratégico) defina con verbos observables el desempeño exacto del alumno." },
+        { t: "Rúbricas: Socialización Previa e Integración del Estudiante", d: "Mandatar la entrega y el análisis guiado de la rúbrica analítica antes de que el estudiante inicie el desarrollo del entregable para fomentar la autoevaluación." },
+        { t: "Rúbricas: Ponderación de Dimensiones e Impactos Diferenciados", d: "Establecer pesos cuantitativos específicos dentro de la rúbrica que privilegien la profundidad del análisis por encima de aspectos estéticos." },
+        { t: "Rúbricas: Calibración y Concordancia Inter-Jueces de la Academia", d: "Implementar sesiones periódicas de revisión entre docentes utilizando la misma rúbrica sobre una muestra aleatoria para estandarizar criterios." },
+        { t: "Rúbricas: Conversión de Escalas Cualitativas a Notas Numéricas", d: "Configurar un algoritmo de conversión transparente dentro de la matriz que traduzca cualitativamente los niveles a la escala numérica oficial." },
+        { t: "Rúbricas: Matrices Adaptativas para Alumnos con Ajustes Razonables", d: "Diseñar variables complementarias dentro de las rúbricas institucionales que permitan evaluar de forma justa y equitativa el desarrollo de competencias." }
+      ],
+      POR: [
+        { t: "Portafolios: Selección Crítica de Evidencias Significativas", d: "Determinar que el portafolio digital opere como una selección rigurosa de las piezas que demuestran de forma fidedigna la evolución procedimental." },
+        { t: "Portafolios: Inserción Obligatoria de Ensayos Meta-Cognitivos", d: "Exigir que cada producto esté acompañado por una breve minuta reflexiva redactada por el alumno explicitando retos y soluciones." },
+        { t: "Portafolios: Evaluación del Progreso e Historial de Versiones", d: "Configurar el sistema evaluativo analizando de manera específica el diferencial entre el primer borrador enviado y la pieza final." },
+        { t: "Portafolios: Estructuración del Repositorio Web Profesional Abierto", d: "Instruir a los alumnos en el diseño de sus portafolios mediante plataformas de portafolio digital, transformando la evaluación en un activo curricular." },
+        { t: "Portafolios: Mapeo de Competencias Transversales Cohesivas", d: "Diseñar rúbricas específicas para el portafolio que evalúen la capacidad del estudiante para interconectar los conocimientos adquiridos." },
+        { t: "Portafolios: Auditorías Intermedias de Alineación Instruccional", d: "Establecer paradas técnicas de control en las semanas críticas para ajustar las trayectorias de aprendizaje y detectar rezagos." }
+      ],
+      EST: [
+        { t: "Pruebas Estandarizadas: Construcción de Reactivos por Casos", d: "Sustituir las preguntas tradicionales memorísticas por el diseño de reactivos estructurados basados en un caso o problema del contexto real." },
+        { t: "Pruebas Estandarizadas: Análisis de Indicadores Estadísticos", d: "Aplicar fórmulas psicométricas estadísticas clásicas posteriores a la aplicación del examen para evaluar el comportamiento de las preguntas." },
+        { t: "Pruebas Estandarizadas: Dosificación Temática y Matriz de Especificaciones", d: "Codificar una tabla de especificaciones inamovible que garantice la concordancia de la cantidad de reactivos con las horas lectivas asignadas." },
+        { t: "Pruebas Estandarizadas: Opciones de Respuesta Basadas en Distractores", d: "Estructurar las alternativas incorrectas del reactivo incorporando los errores lógicos y de procedimiento más comunes observados." },
+        { t: "Pruebas Estandarizadas: Evaluaciones Estandarizadas de Diagnóstico", d: "Implementar exámenes diagnósticos estandarizados al inicio del periodo escolar para identificar el nivel real de saberes previos del grupo." },
+        { t: "Pruebas Estandarizadas: Simulacros Controlados Integrales", d: "Integrar al esquema de evaluación sumativa un simulacro de examen con límite de tiempo que replique las condiciones de egreso profesionales." }
+      ],
+      OBS: [
+        { t: "Observación: Registros de Desempeño Procedural In Situ", d: "Diseñar listas de cotejo con conductas y pasos técnicos operativos críticos observables aplicadas directamente en laboratorios o talleres." },
+        { t: "Observación: Diarios de Campo Pedagógicos Socioformativos", d: "Mandatar el uso de una bitácora donde el evaluador asienta de forma descriptiva y objetiva los incidentes críticos y dinámicas colectivas." },
+        { t: "Observación: Escalas de Apreciación Socioafectivas", d: "Integrar matrices de observación diseñadas específicamente para medir variables como la tolerancia a la frustración técnica y asertividad." },
+        { t: "Observación: Grabaciones en Video para Autocorrección", d: "Implementar el registro audiovisual de las defensas de proyectos para que, posteriormente, el alumno se observe a sí mismo con una rúbrica analítica." },
+        { t: "Observación: Auditorías Horizontales de Dinámicas Grupales", d: "Capacitar a los coordinadores de equipo para que utilicen guías de observación simplificadas para monitorear el desempeño procedimental interno." },
+        { t: "Observación: Triangulación de Datos de Desempeño Práctico", d: "Establecer que la nota del taller surja de la convergencia de tres fuentes: lista de cotejo del docente, informe del equipo y autoevaluación." }
+      ],
+      BLO: [
+        { t: "Taxonomía Bloom: Alineación de Verbos de Alta Complejidad", d: "Garantizar en el diseño del plan evaluativo que las actividades demanden procesos cognitivos de orden superior (Analizar, Evaluar y Crear)." },
+        { t: "Taxonomía Bloom: Reactivos para el Nivel de Análisis Estructurado", d: "Configurar pruebas donde el alumno deba descomponer un sistema o texto técnico en sus partes constituyentes, identificando relaciones lógicas." },
+        { t: "Taxonomía Bloom: Evaluación del Criterio Crítico Fundamentado", d: "Implementar dinámicas donde el estudiante deba emitir juicios de valor fundamentados sobre la viabilidad de un proyecto utilizando estándares." },
+        { t: "Taxonomía Bloom: Productos de Cierre Orientados a la Creación Viva", d: "Establecer como requisito de acreditación total la generación de un producto inédito, innovador y funcional que resuelva un vacío del sector." },
+        { t: "Taxonomía Bloom: Progresión Concéntrica Horaria de Pruebas Parciales", d: "Estructurar los tres cortes parciales del curso ascendiendo secuencialmente en la pirámide cognitiva a lo largo del semestre." },
+        { t: "Taxonomía Bloom: Auditoría Curricular de Coherencia Operativa", d: "Ejecutar un análisis al plan de estudios para validar que el verbo de acción declarado coincida con el nivel taxonómico exigido." }
+      ],
+      MAR: [
+        { t: "Taxonomía Marzano: Activación del Sistema de Autoconomiento", d: "Diseñar dinámicas iniciales que obliguen al estudiante a identificar la utilidad personal y nivel de motivación intrínseca frente al contenido." },
+        { t: "Taxonomía Marzano: Procesos Metacognitivos de Control de Metas", d: "Integrar hitos de evaluación donde el alumno demuestre la habilidad de monitorear la claridad de sus metas de estudio y administración de tiempo." },
+        { t: "Taxonomía Marzano: Medición del Procesamiento de Información Compleja", d: "Estructurar reactivos que desafíen los procesos de secuenciación, clasificación, análisis de errores y abstracción lógica de datos masivos." },
+        { t: "Taxonomía Marzano: Utilización del Conocimiento en Investigación", d: "Evaluar la capacidad de toma de decisiones informada, resolución de problemas técnicos bajo variables restrictivas y diseño experimental." },
+        { t: "Taxonomía Marzano: Matrices de Recuperación y Reconocimiento de Datos", d: "Fijar plataformas automatizadas de micro-quizzes enfocadas exclusivamente en evaluar la precisión de la evocación memorística básica." },
+        { t: "Taxonomía Marzano: Evaluación del Sistema Interno ante Situaciones de Fracaso", d: "Implementar entrevistas de tutoría académica reguladas tras bajas calificaciones, analizando de forma cualitativa las creencias de autoeficacia." }
+      ],
+      SOL: [
+        { t: "Modelo SOLO: Identificación del Nivel Pre-Estructural y Rezago", d: "Diseñar rúbricas que detecten tempranamente cuando un alumno muestra un entendimiento fragmentado o inconexo de la temática." },
+        { t: "Modelo SOLO: Respuestas de Enfoque Uni-Estructural Básico", d: "Configurar reactivos iniciales enfocados en verificar si el estudiante es capaz de identificar o seguir un único aspecto procedimental simple." },
+        { t: "Modelo SOLO: Explicaciones de Nivel Multi-Estructural", d: "Exigir en los reportes escritos la descripción detallada de múltiples características o variables de un fenómeno de forma paralela." },
+        { t: "Modelo SOLO: Integración Conceptual en el Nivel Relacional", d: "Diseñar indicadores que premien cuando el estudiante conecta e integra de forma lógica los diferentes componentes de la unidad didáctica." },
+        { t: "Modelo SOLO: Abstracción Extendida de Frontera", d: "Formular retos de evaluación donde el estudiante deba generalizar los principios teóricos revisados trasladándolos a un área totalmente diferente." },
+        { t: "Modelo SOLO: Mapeo Estadístico de Complejidad de Respuestas", d: "Implementar un software de analíticas de aprendizaje para clasificar cualitativamente los ensayos entregados según los cinco estadios." }
+      ],
+      TOB: [
+        { t: "Socioformación Tobón: Proyectos Vivos de Impacto Social", d: "Sustituir las pruebas de laboratorio simuladas por la resolución de una problemática real presente en la comunidad o el sector industrial." },
+        { t: "Socioformación Tobón: Cartografía Conceptual como Instrumento Evaluativo", d: "Utilizar mapas conceptuales avanzados basados en ejes nocionales y de diferenciación teórica para evaluar la profundidad estructural." },
+        { t: "Socioformación Tobón: Co-Creación del Conocimiento y Pensamiento Complejo", d: "Evaluar la habilidad del estudiante para coordinar esfuerzos con agentes externos a la universidad logrando soluciones viables." },
+        { t: "Socioformación Tobón: Flexibilidad en Entregables y Autonomía", d: "Permitir que la célula de trabajo seleccione el formato técnico final de su evidencia de aprendizaje siempre que cumpla con el rigor declarado." },
+        { t: "Socioformación Tobón: Ética de la Vida y Sustentabilidad Ambiental", d: "Integrar una dimensión mandatoria en todas las matrices de evaluación que mide el impacto ecológico y viabilidad humana de las propuestas." },
+        { t: "Socioformación Tobón: Ciclos de Mejora Continua y Reenvíos Basados en Logros", d: "Eliminar el carácter punitivo de la calificación definitiva, facultando al alumno a corregir su proyecto de forma ilimitada." }
+      ],
+      SAN: [
+        { t: "Modelo Sándwich: Protocolo de Elogio Específico de Entrada", d: "Iniciar la devolución de resultados resaltando de forma detallada y objetiva los aciertos metodológicos y fortalezas detectadas." },
+        { t: "Modelo Sándwich: Delimitación Crítica y Asertiva de Áreas de Mejora", d: "Insertar en el núcleo de la retroalimentación los errores lógicos o fallas procedimentales remitiendo al acervo bibliográfico oficial." },
+        { t: "Modelo Sándwich: Plan de Acción y Mejora Formal Compartida", d: "Clausurar la sesión de devolución acordando con el estudiante una ruta de trabajo inmediata con fechas límite para corregir las fallas." },
+        { t: "Modelo Sándwich: Registro Automatizado de Compromisos en Plataforma", d: "Obligar a que las minutas resultantes del modelo sándwich queden asentadas en el expediente digital institucional del alumno." },
+        { t: "Modelo Sándwich: Capacitación Docente en Técnicas de Devolución Respetuosa", d: "Implementar talleres semestrales para que el cuerpo académico unifique el tono de los comentarios escritos en las plataformas virtuales." },
+        { t: "Modelo Sándwich: Impacto Emocional en Curvas de Rendimiento", d: "Monitorear estadísticamente los niveles de retención y aprobación validando la correlación positiva entre devoluciones estructuradas y éxito." }
+      ],
+      FOW: [
+        { t: "Feedforward: Instrucciones Predictivas para Futuros Entregables", d: "Sustituir la revisión del pasado por un modelo de comentarios orientados exclusivamente a blindar la ejecución del siguiente proyecto técnico." },
+        { t: "Feedforward: Análisis Anticipado de Cuellos de Botella Metodológicos", d: "Alertar formalmente al grupo sobre los errores matemáticos o de configuración más complejos que comúnmente acontecen en la unidad subsecuente." },
+        { t: "Feedforward: Vinculación con las Demandas del Perfil de Egreso", d: "Estructurar las devoluciones didácticas explicitando cómo la correcta resolución del reto actual impactará de forma directa en su empleabilidad." },
+        { t: "Feedforward: Contratos Proactivos de Mitigación de Riesgos", d: "Diseñar minutas donde el alumno declara qué recursos de la universidad activará anticipadamente para asegurar una entrega de alta calidad." },
+        { t: "Feedforward: Talleres de Simulación Preventiva y Modelado en Vivo", d: "Dedicar las sesiones previas al arranque de un bloque complejo a modelar en el pizarrón las mejores prácticas y estrategias recomendadas." },
+        { t: "Feedforward: Crecimiento Incremental de la Densidad Técnica", d: "Medir cualitativamente cómo los comentarios prospectivos del docente se materializan de forma efectiva en un incremento del rigor metodológico." }
+      ],
+      COE: [
+        { t: "Coevaluación: Dinámicas Horizontales Reguladas entre Células", d: "Establecer paneles formales donde los equipos intercambian borradores de proyectos para auditarse recíprocamente utilizando las rúbricas analíticas." },
+        { t: "Coevaluación: Anonimato Doble Ciego para Garantizar el Rigor", d: "Configurar las entregas en la plataforma codificando los trabajos mediante números de control aleatorios antes de distribuirlos a revisión." },
+        { t: "Coevaluación: Ponderación del Rol del Evaluador en la Nota Individual", d: "Asignar un porcentaje de la calificación del parcial a medir la precisión, el respeto y la fundamentación bibliográfica demostrada al evaluar." },
+        { t: "Coevaluación: Mecanismos de Apelación y Arbitraje del Docente", d: "Habilitar un protocolo institucional formal para el caso de que un equipo considere de forma explícita injusta la nota de sus pares." },
+        { t: "Coevaluación: Foros de Debate de Hallazgos y Buenas Prácticas", d: "Organizar sesiones plenarias donde los alumnos exponen públicamente los errores más recurrentes detectados y sugieren soluciones." },
+        { t: "Coevaluación: Matrices de Madurez Crítica e Interacción Colaborativa", d: "Evaluar cualitativamente la evolución del grupo en su capacidad para emitir y recibir juicios de valor técnicos de forma asertiva." }
+      ],
+      CRE: [
+        { t: "Auditoría Clínica: Deconstrucción Analítica del Error Lógico", d: "Abordar las fallas en los proyectos no como faltas punitivas merecedoras de reprobación, sino como ventanas diagnósticas indispensables." },
+        { t: "Auditoría Clínica: Clínicas Remediales Obligatorias Fuera de Horario", d: "Canalizar de forma automática a los estudiantes cuyas evaluaciones diagnósticas muestren deficiencias críticas a talleres grupales." },
+        { t: "Auditoría Clínica: Trazabilidad del Fallo Procedimental por Logs", d: "Utilizar los registros de actividad de los simuladores o plataformas para identificar el punto exacto de la secuencia incorrecta." },
+        { t: "Auditoría Clínica: Exenciones Temporales de Penalización por Práctica", d: "Declarar las primeras dos semanas de prácticas como periodos libres de nota sumativa, incentivando a los estudiantes a explorar." },
+        { t: "Auditoría Clínica: Redacción de Reportes de Diagnóstico de Fallas Propios", d: "Exigir como actividad remedial que el alumno que erró en una práctica elabore una tesina técnica donde explica las razones científicas." },
+        { t: "Auditoría Clínica: Paneles de Discusión sobre Casos de Fracaso Real", d: "Análisis sistemático de grandes catástrofes de ingeniería causadas por errores de cálculo, forzando una cultura de máxima precisión." }
+      ]
+    };
+
+    let datosMemoriaEvaluacion = {}; 
+
+    /* CARGAR LA FECHA DEL SISTEMA AUTOMÁTICAMENTE AL INICIAR */
+    document.addEventListener("DOMContentLoaded", () => {
+      const inputFecha = document.getElementById("fecha-evaluacion");
+      if (inputFecha) {
+        const hoy = new Date();
+        inputFecha.value = hoy.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    });
+
+    /* NAVEGACIÓN HACIA LA PANTALLA DE CONFIGURACIÓN */
+    function irAlConfigurador() {
+      document.getElementById("seccionInformacion").style.display = "none";
+      document.getElementById("seccionConfiguracion").style.display = "block";
+    }
+
+    /* PROCESAMIENTO Y ARMADO DE LA MATRIZ DE CRITERIOS SELECCIONADOS */
+    function generarSistemaEvaluacion() {
+      const evaluador = document.getElementById("evaluador").value.trim();
+      const programa = document.getElementById("programa").value.trim();
+
+      if (!evaluador || !programa) {
+        alert("Por favor, ingrese el nombre del Evaluador Académico y el Programa Educativo correspondientes.");
+        return;
+      }
+
+      const ins = document.getElementById("instrumento").value;
+      const tax = document.getElementById("taxonomia").value;
+      const fee = document.getElementById("feedback").value;
+
+      datosMemoriaEvaluacion = {
+        evaluador: evaluador.toUpperCase(),
+        programa: programa.toUpperCase(),
+        fecha: document.getElementById("fecha-evaluacion").value,
+        lineamientos: []
+      };
+
+      (catalogoEvaluacion[ins] || []).forEach(item => datosMemoriaEvaluacion.lineamientos.push(item));
+      (catalogoEvaluacion[tax] || []).forEach(item => datosMemoriaEvaluacion.lineamientos.push(item));
+      (catalogoEvaluacion[fee] || []).forEach(item => datosMemoriaEvaluacion.lineamientos.push(item));
+
+      const contenedor = document.getElementById("contenedorPropuestas");
+      contenedor.innerHTML = ""; 
+
+      datosMemoriaEvaluacion.lineamientos.forEach(item => {
+        contenedor.innerHTML += `
+          <div class="resultado-item">
+            <div class="resultado-titulo">🔹 ${item.t}</div>
+            <div class="resultado-descripcion">${item.d}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById("panelResultados").style.display = "block";
+      document.getElementById("panelResultados").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       FUNCION PRINCIPAL: RENDERIZADO Y EXPORTACIÓN DEL PDF COMPACTO Y CENTRADO
+       ========================================================================== */
+    function descargarEvaluacionPDF() {
+      // Crear contenedor invisible que simula el canvas del PDF de forma compacta
+      const contenedorPDF = document.createElement("div");
+      contenedorPDF.style.position = "absolute";
+      contenedorPDF.style.left = "-9999px";
+      contenedorPDF.style.width = "816px"; // Ancho exacto Letter en proporciones web fijas
+      contenedorPDF.style.backgroundColor = "#1e293b"; // Fondo oscuro de contraste exterior
+      contenedorPDF.style.padding = "20px 0"; // Espaciado exterior controlado
+
+      // Hoja blanca interna estilo "página real centrada"
+      const estiloPaginaCompleta = `
+        width: 720px;
+        min-height: 980px;
+        box-sizing: border-box;
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        color: #1e293b;
+        background-color: #ffffff;
+        page-break-after: always;
+        margin: 0 auto 20px auto; /* Centrado horizontal automático */
+        border-radius: 4px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      `;
+
+      // Armar las filas de estrategias dinámicas generadas por el usuario
+      let filasEstrategiasHTML = "";
+      datosMemoriaEvaluacion.lineamientos.forEach(item => {
+        filasEstrategiasHTML += `
+          <tr style="background-color: #ffffff; page-break-inside: avoid;">
+            <td style="padding: 6px; border: 1px solid #cbd5e1; font-weight: bold; color: #dc2626; width: 35%; vertical-align: top; font-size: 9px;">${item.t}</td>
+            <td style="padding: 6px; border: 1px solid #cbd5e1; text-align: justify; line-height: 1.2; font-size: 9px; color: #334155;">${item.d}</td>
+          </tr>
+        `;
+      });
+
+      // INYECCIÓN DE LAS 6 PÁGINAS DENSAS, CENTRADAS Y ALTAMENTE DETALLADAS
+      contenedorPDF.innerHTML = `
+        <div style="${estiloPaginaCompleta} border-top: 5px solid #ef4444;">
+          <h2 style="color: #dc2626; text-align: center; margin-top: 0; margin-bottom: 5px; border-bottom: 2px solid #ef4444; padding-bottom: 8px; font-size: 14px;">
+            MATRIZ TÉCNICA DE CRITERIOS Y SISTEMAS DE EVALUACIÓN
+          </h2>
+          <p style="font-size: 9px; color: #64748b; margin: 0; text-align: center;"><strong>Sistema de Validación y Aseguramiento del Aprendizaje • A2G</strong></p>
+          
+          <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9px;">
+            <tr>
+              <td style="padding: 5px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold; width: 25%;">Evaluador / Diseñador:</td>
+              <td style="padding: 5px; border: 1px solid #cbd5e1; font-weight: bold;">${datosMemoriaEvaluacion.evaluador}</td>
+            </tr>
+            <tr>
+              <td style="padding: 5px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Programa / Asignatura:</td>
+              <td style="padding: 5px; border: 1px solid #cbd5e1;">${datosMemoriaEvaluacion.programa}</td>
+            </tr>
+            <tr>
+              <td style="padding: 5px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Fecha de Emisión:</td>
+              <td style="padding: 5px; border: 1px solid #cbd5e1;">${datosMemoriaEvaluacion.fecha}</td>
+            </tr>
+          </table>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 9px; margin-top: 5px;">
+            <thead>
+              <tr style="background-color: #f1f5f9; color: #334155;">
+                <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left; width: 35%;">Dimensión Evaluativa</th>
+                <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Desglose Técnico de Mecanismos e Indicadores</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filasEstrategiasHTML}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="${estiloPaginaCompleta}">
+          <div style="border: 1px solid #94a3b8; padding: 15px; border-radius: 6px; min-height: 920px; background: #ffffff;">
+            <h4 style="margin: 0 0 3px 0; color: #1e293b; font-size: 11px; text-align: center;">📋 FORMATO 1: MATRIZ DE RÚBRICA ANALÍTICA SOCIOFORMATIVA COMPLETA</h4>
+            <p style="font-size: 9px; color: #64748b; margin: 0 0 10px 0; text-align: center;">Asignatura: ________________________ Alumno: ________________________ Grupo: _________ Fecha: _________</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; margin-top: 5px;">
+              <thead>
+                <tr style="background-color: #f8fafc; text-align: center; font-weight: bold;">
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 22%;">Criterio / Dimensión</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 17%;">Receptivo (1-5)</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 17%;">Resolutivo (6-7)</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 17%;">Autónomo (8-9)</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 17%;">Estratégico (10)</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 10%;">% / Ptos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 22px 5px; font-weight: bold; background:#f8fafc;">1. Rigor Metodológico</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 22px 5px; font-weight: bold; background:#f8fafc;">2. Sustento Bibliográfico</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 22px 5px; font-weight: bold; background:#f8fafc;">3. Uso Instrumental de Software</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 22px 5px; font-weight: bold; background:#f8fafc;">4. Resolución de Casos Reales</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 22px 5px; font-weight: bold; background:#f8fafc;">5. Cohesión e Integridad Ética</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td><td style="border: 1px solid #cbd5e1; padding: 5px;"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top: 15px; font-size: 9px; line-height: 1.8;">
+              <p><strong>Minuta Clínico-Pedagógica de Retroalimentación:</strong><br>
+              _________________________________________________________________________________________________________________<br>
+              _________________________________________________________________________________________________________________<br>
+              _________________________________________________________________________________________________________________</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="${estiloPaginaCompleta}">
+          <div style="border: 1px solid #94a3b8; padding: 15px; border-radius: 6px; min-height: 920px; background: #ffffff;">
+            <h4 style="margin: 0 0 3px 0; color: #1e293b; font-size: 11px; text-align: center;">📂 FORMATO 2: BITÁCORA DE CONTROL Y REGISTRO DE PORTAFOLIO DIGITAL</h4>
+            <p style="font-size: 9px; color: #64748b; margin: 0 0 10px 0; text-align: center;">Unidad Temática: _______________________ Docente: ___________________________ Alumno: ___________________________</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 5px;">
+              <thead>
+                <tr style="background-color: #f8fafc; text-align: center; font-weight: bold;">
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 4%;">N°</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 28%;">Evidencia Compilada o Archivo Entregado</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 12%;">Fecha / Hora</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 44%;">Síntesis Meta-Cognitiva y Correcciones Realizadas</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 12%;">Validación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">1</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">2</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">3</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">4</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">5</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">6</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">7</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">8</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">9</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 14px 4px; text-align: center;">10</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="${estiloPaginaCompleta}">
+          <div style="border: 1px solid #94a3b8; padding: 15px; border-radius: 6px; min-height: 920px; background: #ffffff;">
+            <h4 style="margin: 0 0 3px 0; color: #1e293b; font-size: 11px; text-align: center;">💬 FORMATO 3: CÉDULA DE DEVOLUCIÓN, CLÍNICA Y FEEDFORWARD</h4>
+            <p style="font-size: 9px; color: #64748b; margin: 0 0 15px 0; text-align: center;">Estudiante Evaluado: ___________________________________________ Ciclo: ___________ Fecha: _________</p>
+            <div style="font-size: 8.5px; line-height: 1.6;">
+              <p style="margin: 5px 0;"><strong>1. Fortalezas Evidenciadas (Elogio específico y técnico de la práctica):</strong></p>
+              <div style="border: 1px solid #cbd5e1; height: 50px; margin-bottom: 10px;"></div>
+              
+              <p style="margin: 5px 0;"><strong>2. Quiebres Críticos y Errores Lógicos (Omisiones puntuales y lagunas conceptuales):</strong></p>
+              <div style="border: 1px solid #cbd5e1; height: 50px; margin-bottom: 10px;"></div>
+
+              <p style="margin: 5px 0;"><strong>3. Plan Instruccional Prospectivo (Feedforward - Ruta concreta para el próximo bloque):</strong></p>
+              <div style="border: 1px solid #cbd5e1; height: 50px; margin-bottom: 10px;"></div>
+
+              <p style="margin: 5px 0;"><strong>4. Escala Numérica de Co-Regulación (Marcar del 1 al 10 el nivel de desempeño percibido):</strong></p>
+              <table style="width: 100%; border-collapse: collapse; text-align: center; margin-bottom: 15px;">
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">1</td><td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">2</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">3</td><td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">4</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">5</td><td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">6</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">7</td><td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">8</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">9</td><td style="border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; font-weight:bold;">10</td>
+                </tr>
+                <tr style="height: 15px;">
+                  <td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td>
+                  <td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td>
+                </tr>
+              </table>
+            </div>
+
+            <table style="width: 100%; margin-top: 25px; font-size: 8px; border-collapse: collapse;">
+              <tr>
+                <td style="text-align: center; width: 25%; padding: 5px;">_______________________<br>Firma del Alumno</td>
+                <td style="text-align: center; width: 25%; padding: 5px;">_______________________<br>Firma de Co-Evaluador</td>
+                <td style="text-align: center; width: 25%; padding: 5px;">_______________________<br>Firma del Evaluador</td>
+                <td style="text-align: center; width: 25%; padding: 5px;">_______________________<br>Sello Institucional</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div style="${estiloPaginaCompleta}">
+          <div style="border: 1px solid #94a3b8; padding: 15px; border-radius: 6px; min-height: 920px; background: #ffffff;">
+            <h4 style="margin: 0 0 3px 0; color: #1e293b; font-size: 11px; text-align: center;">🧠 FORMATO 4: FORMULARIO DE AUTOEVALUACIÓN Y REGULACIÓN METACOGNITIVA</h4>
+            <p style="font-size: 9px; color: #64748b; margin: 0 0 10px 0; text-align: center;">Proyecto Analizado: ________________________________________________________________ Evidencia ID: __________</p>
+            
+            <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; margin-top: 5px;">
+              <thead>
+                <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 50%;">Dimensión de Reflexión Cognitiva</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 6px; width: 50%;">Evidencias, Argumentos y Justificación Propia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>1. ¿Qué leyes, marcos teóricos o conceptos clave asimilé con total profundidad?</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>2. ¿Cuál fue el error de procedimiento o cálculo más complejo y cómo lo subsané?</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>3. ¿De qué manera la solución que propuse beneficia directamente el entorno real?</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>4. ¿En qué áreas específicas considero que necesito mentoría extra por la academia?</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>5. ¿Cómo calificaría mi nivel de administración del tiempo y recursos técnicos?</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #cbd5e1; padding: 16px 6px;"><strong>6. Nota cuantitativa estimada que propongo con base en la rúbrica analítica previa:</strong></td>
+                  <td style="border: 1px solid #cbd5e1; padding: 6px;"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="${estiloPaginaCompleta}">
+          <div style="border: 1px solid #94a3b8; padding: 15px; border-radius: 6px; min-height: 920px; background: #ffffff;">
+            <h4 style="margin: 0 0 3px 0; color: #1e293b; font-size: 11px; text-align: center;">📋 FORMATO 5: LISTA DE COTEJO DE INDICADORES OPERATIVOS Y PROCEDIMENTALES</h4>
+            <p style="font-size: 9px; color: #64748b; margin: 0 0 10px 0; text-align: center;">Célula de Trabajo / Integrantes: ___________________________________________________________ Grupo: _________</p>
+            
+            <table style="width: 100%; border-collapse: collapse; font-size: 8px; margin-top: 5px;">
+              <thead>
+                <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; text-align: left; width: 64%;">Criterio Técnico / Comportamiento Observable</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 12%;">CUMPLE (SÍ)</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 12%;">PARCIAL</th>
+                  <th style="border: 1px solid #cbd5e1; padding: 5px; width: 12%;">NO CUMPLE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">1. Utiliza de forma estricta el vocabulario técnico e institucional sin errores.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">2. Presenta la estructura de datos completa siguiendo normas internacionales (APA).</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">3. Responde fundamentadamente con base científica las preguntas del sínodo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">4. Desarrolla un prototipo funcional reproducible bajo parámetros estables.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">5. Concluye los procesos operativos dentro del límite de tiempo lectivo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">6. El diseño mitiga riesgos de impacto ambiental o de seguridad del taller.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">7. Demuestra una secuencia lógica clara en la defensa del marco de trabajo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">8. Adjunta bitácoras de avance firmadas individualmente por sesión de trabajo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">9. Los archivos y diagramas no presentan errores ortográficos ni de sintaxis.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">10. El código o simulación contiene comentarios detallados en cada módulo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">11. Demuestra resiliencia y proactividad ante el fallo técnico inesperado.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+                <tr><td style="border: 1px solid #cbd5e1; padding: 7px 5px;">12. Muestra un reparto equitativo de los roles de exposición y liderazgo.</td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td><td style="border: 1px solid #cbd5e1;"></td></tr>
+              </tbody>
+            </table>
+            
+            <div style="margin-top: 15px; font-size: 8.5px; text-align: left; line-height:1.5;">
+              <p><strong>Puntaje Bruto Acumulado:</strong> ______ / 12 Criterios Concluidos &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Dictamen Final:</strong> Aprobado [ &nbsp; ] &nbsp; Requiere Ajuste [ &nbsp; ]</p>
+              <div style="width: 200px; margin: 25px auto 0 auto; border-top: 1px solid #1e293b; text-align: center; font-size: 8px; font-weight: bold; color: #475569;">
+                Firma del Dictaminador Académico
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Inyectar el contenedor en el DOM de forma síncrona
+      document.body.appendChild(contenedorPDF);
+
+      // Configuración estricta de renderizado para evitar que las hojas salgan de escala
+      const opcionesImpresion = {
+        margin:       0, 
+        filename:     `Cuadernillo_Evaluacion_Centrado_${datosMemoriaEvaluacion.programa.replace(/\s+/g, '_')}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      // Disparar procesamiento, guardar archivo y limpiar el DOM residual
+      html2pdf().set(opcionesImpresion).from(contenedorPDF).save().then(() => {
+        document.body.removeChild(contenedorPDF);
+      });
+    }
+  </script>
+</body>
+</html>

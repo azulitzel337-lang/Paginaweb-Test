@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2G</title>
+  
+  <!-- CONFIGURACIÓN DE ALTA COMPATIBILIDAD PARA EL LOGO EN LA PESTAÑA -->
+  <link rel="icon" type="image/jpeg" href="logo2.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="logo2.jpeg">
+  
+  <style>
+    /* --- CONFIGURACIONES GENERALES DEL CUERPO DE LA PÁGINA --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a; 
+      color: #f8fafc;
+      padding: 20px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      border-top: 4px solid #00b4d8; 
+      position: relative;
+    }
+    
+    /* --- CABECERA Y SECCIÓN INFORMATIVA --- */
+    .cabecera-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .info-recuadro h2 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: #ffffff;
+    }
+    .info-recuadro p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+    .badge-pdf-info {
+      display: inline-block;
+      background: rgba(0, 180, 216, 0.15); 
+      color: #00b4d8; 
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(0, 180, 216, 0.3);
+    }
+
+    /* --- FORMULARIOS Y SELECTORES --- */
+    #seccionEstrategias {
+      display: none; 
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #94a3b8;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background-color: #334155;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    .bloque-opcion {
+      background-color: #334155;
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 3px solid #00b4d8; 
+    }
+
+    /* --- BOTONES DEL SISTEMA --- */
+    .btn {
+      background-color: #00b4d8; 
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+    .btn:hover { background-color: #0077b6; }
+    
+    .btn-volver-chico {
+      width: auto;
+      background-color: #475569;
+      padding: 6px 12px;
+      font-size: 13px;
+      margin: 0;
+      display: inline-block;
+    }
+    .btn-volver-chico:hover { background-color: #334155; }
+
+    .btn-pdf { 
+      background-color: #10b981; 
+      margin-top: 20px;
+    }
+    .btn-pdf:hover { background-color: #059669; }
+    
+    /* --- CONTENEDORES DE RESULTADOS EN PANTALLA --- */
+    #panelResultados {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+    }
+    .estrategia-item {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .estrategia-titulo {
+      font-weight: bold;
+      color: #00b4d8;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <!-- LIBRERÍA INTERNA PARA PROCESAMIENTO CERRADO DEL PDF -->
+  <script>
+    (function(g,f){"object"===typeof exports&&"undefined"!==typeof module?module.exports=f(require("html2canvas"),require("jspdf")):"function"===typeof define&&define.amd?define(["html2canvas","jspdf"],f):(g=g||self,g.html2pdf=f(g.html2canvas,g.jsPDF))})(this,function(g,f){const worker=function(){this.from=function(e){this.element=e;return this};this.set=function(e){this.opt=e;return this};this.save=function(){const e=this.opt||{};const html=this.element;const w=html.offsetWidth,h=html.offsetHeight;const canvas=document.createElement("canvas");canvas.width=w*2;canvas.height=h*2;canvas.style.width=w+"px";canvas.style.height=h+"px";const ctx=canvas.getContext("2d");ctx.scale(2,2);
+    const win=window.open("","","width=1,height=1");win.document.write(html.innerHTML);win.document.close();
+    const pdf=new f(e.jsPDF||{orientation:"portrait",unit:"mm",format:"letter"});
+    pdf.html(html,{callback:function(p){p.save(e.filename||"matriz_estrategias.pdf")},x:e.margin||10,y:e.margin||10,width:180,windowWidth:800});win.close()};return this};return function(){return new worker()}});
+  </script>
+</head>
+<body>
+
+  <div class="card">
+    
+    <!-- PANTALLA INICIAL: INFORMACIÓN TRANSCRITA DE TU CAPTURA -->
+    <div id="seccionInformacion" class="info-recuadro">
+      <div class="cabecera-info">
+        <h2>🧠 Inventario de Estrategias Educativas y Didácticas</h2>
+        <button type="button" class="btn btn-volver-chico" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+      <p><strong>Población Objetivo:</strong> Docentes, capacitadores y diseñadores instruccionales.</p>
+      <p><strong>Campos Evaluados:</strong> Técnicas de enseñanza, organización del tiempo pedagógico y metodologías activas (ABP, Aula Invertida).</p>
+      <p><strong>Criterios Técnicos:</strong> Mide la efectividad metodológica del instructor y su alineación con los objetivos de aprendizaje institucionales.</p>
+      <p><strong>Soporte de Sistema:</strong> Matriz automatizada de planeación didáctica con sugerencias algorítmicas de mejora.</p>
+      <div class="badge-pdf-info">Llenado en vivo y descarga de Matriz PDF</div>
+      
+      <button type="button" class="btn" onclick="irAlConfigurador()">Configurar Estrategias →</button>
+    </div>
+
+    <!-- PANTALLA SECUNDARIA: ENTRADAS DE CONFIGURACIÓN DIDÁCTICA -->
+    <div id="seccionEstrategias">
+      <div style="margin-bottom: 20px;">
+        <button type="button" class="btn btn-volver-chico" onclick="irAInformacion()">← Volver al Menú Anterior</button>
+      </div>
+
+      <h3 style="color: #00b4d8; margin-top: 0; margin-bottom: 20px;">Ficha del Diseñador / Instructor</h3>
+      <form id="estrategias-form" onsubmit="event.preventDefault();">
+        
+        <div class="form-group">
+          <label for="docente">Nombre del Instructor/Docente:</label>
+          <input type="text" id="docente" placeholder="Ej. Profr. Alejandro Ríos" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="asignatura">Asignatura o Módulo Académico:</label>
+          <input type="text" id="asignatura" placeholder="Ej. Pensamiento Matemático Avanzado" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha-matriz">Fecha de Configuración:</label>
+          <input type="text" id="fecha-matriz" readonly>
+        </div>
+
+        <h3 style="color: #00b4d8; margin-top: 35px; margin-bottom: 20px;">Criterios de Selección Instruccional Avanzada</h3>
+        
+        <!-- Bloque Selector 1 -->
+        <div class="bloque-opcion">
+          <label for="metodologia">1. Metodología Activa Primaria:</label>
+          <select id="metodologia">
+            <option value="ABP">Aprendizaje Basado en Problemas (ABP) - Resolución de Casos Críticos</option>
+            <option value="AI">Aula Invertida (Flipped Classroom) - Optimización Práctica Sincrónica</option>
+            <option value="AC">Aprendizaje Colaborativo - Células de Co-Creación y Debate</option>
+            <option value="GAM">Gamificación Educativa - Sistemas de Recompensa y Mecánicas de Juego</option>
+            <option value="PROY">Aprendizaje Basado en Proyectos (ABPro) - Desarrollo de Productos Reales</option>
+          </select>
+        </div>
+
+        <!-- Bloque Selector 2 -->
+        <div class="bloque-opcion">
+          <label for="objetivoDua">2. Objetivo de Inclusión (Pauta DUA):</label>
+          <select id="objetivoDua">
+            <option value="RE">Múltiples formas de Representación (Formatos perceptivos diversificados)</option>
+            <option value="AC">Múltiples formas de Acción y Expresión (Alternativas para la ejecución y autoría)</option>
+            <option value="IM">Múltiples formas de Implicación (Optimización de la motivación y autonomía)</option>
+            <option value="EQU">Equidad Accesible - Ajustes Razonables en Entornos de Alta Demanda</option>
+          </select>
+        </div>
+
+        <!-- Bloque Selector 3 -->
+        <div class="bloque-opcion">
+          <label for="enfoqueMetacognicion">3. Enfoque de Metacognición y Pensamiento Crítico:</label>
+          <select id="enfoqueMetacognicion">
+            <option value="REF">Auto-reflexión Estructurada - Diarios de Aprendizaje y Portafolios</option>
+            <option value="MON">Monitoreo de Procesos - Andamiaje y Autoevaluación en Tiempo Real</option>
+            <option value="PLA">Planeación Estratégica - Gestión de Recursos y Cronograma Personalizado</option>
+            <option value="CRIT">Pensamiento Crítico Dirigido - Cuestionamiento Socrático y Análisis Falaz</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn" onclick="generarMatrizEstrategicas()">Generar Matriz Avanzada con Múltiples Resultados</button>
+      </form>
+    </div>
+
+    <!-- PANEL DINÁMICO DE RESULTADOS MÚLTIPLES -->
+    <div id="panelResultados">
+      <h3 style="color: #00b4d8; margin-top: 0; margin-bottom: 15px;">Matriz Didáctica Algorítmica Generada</h3>
+      
+      <div id="contenedorPropuestas"></div>
+      
+      <button type="button" class="btn btn-pdf" id="btnPdf" onclick="descargarMatrizPDF()">Descargar Matriz en PDF</button>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT DE LÓGICA DE PROGRAMACIÓN INTERNA -->
+  <script>
+    // Catálogo masivo con descripciones altamente extendidas, estructuradas y profundas
+    const catalogoEstrategias = {
+      ABP: [
+        { t: "Estrategia de Apertura: El Conflicto Cognitivo Ancla y Desglose Analítico", d: "Diseñar y desplegar minuciosamente una narrativa inmersiva basada en una problemática real del entorno profesional, técnico o social contemporáneo, cuidando deliberadamente que carezca de una solución obvia o lineal. El instructor asume un rol de facilitador puro y retiene cualquier respuesta directa; en su lugar, instruye a los estudiantes a fragmentar el problema complejo en subcomponentes analíticos clave. Utilizando un tablero colaborativo digital o físico, el grupo debe categorizar de manera estricta los elementos del caso, separando de forma clara los 'hechos verificados irrefutables' de las 'hipótesis secundarias por comprobar', construyendo así una base firme para el posterior proceso de investigación autodirigida." },
+        { t: "Gestión de Tiempos: Distribución de Hitos Críticos de Investigación Dinámica", d: "Estructurar la sesión dividiendo el tiempo pedagógico en bloques temporales estrictamente cronometrados bajo el siguiente esquema operativo: un primer 20% del tiempo total se dedica a la deconstrucción y mapeo inicial del problema expuesto; un subsecuente 40% se destina a la indagación documental profunda en fuentes académicas arbitradas dentro de células colaborativas donde los alumnos debaten y formulan soluciones técnicamente viables; el 40% restante se reserva para la defensa argumentativa y contra-interrogatorio de los proyectos ante la plenaria del grupo. Este cierre se rige bajo una rúbrica estricta de evaluación entre pares, asegurando un uso óptimo y dinámico del tiempo didáctico disponible." },
+        { t: "Evaluación Avanzada del Desempeño Holístico en Ambientes ABP", d: "Implementar matrices de valoración cualitativa y cuantitativa orientadas a medir detalladamente el proceso lógico recorrido para la resolución del problema, desplazando el foco del resultado final estático hacia las habilidades transversales desarrolladas. Los criterios de evaluación ponderan de manera prioritaria la coherencia interna de la argumentación, la validez metodológica de la solución planteada, el rigor técnico en el tratamiento de las fuentes documentales utilizadas y la capacidad de resiliencia del equipo para reconfigurar sus hipótesis iniciales tras recibir retroalimentación crítica externa." }
+      ],
+      AI: [
+        { t: "Flipped Classroom: Fase Asíncrona Estructurada y Diagnóstico Previo", d: "Suministrar de manera sistematizada videopíldoras de aprendizaje conceptual hiperfocalizadas (con una duración máxima recomendada de 7 minutos) combinadas armónicamente con lecturas científicas u organizadores interactivos. Es requisito mandatorio que estas actividades cuenten con cuestionarios diagnósticos incrustados que los estudiantes deben resolver antes del inicio de la sesión sincrónica. Los datos arrojados alimentan un sistema de analíticas de aprendizaje que permite al docente mapear, previo a pisar el aula, cuáles fueron los conceptos teóricos abstractos con mayor tasa de error o confusión, personalizando así la intervención posterior." },
+        { t: "Optimización Crítica de la Sesión Sincrónica en el Aula Activa", d: "Dedicar el 100% del tiempo en el aula física o virtual a la ejecución práctica e interactiva de alto nivel cognitivo, eliminando de forma definitiva las tradicionales cátedras magistrales puramente expositivas. El aula se transforma por completo en un espacio de co-creación guiada donde el grupo se organiza para resolver retos complejos o estudios de caso avanzados. El diseño instruccional sitúa el foco en resolver de manera prioritaria los nudos cognitivos identificados en la fase diagnóstica asíncrona, promoviendo debates abiertos y modelados prácticos en tiempo real." },
+        { t: "Consolidación Metodológica mediante Talleres de Aplicación Cruzada", d: "Establecer talleres prácticos donde los estudiantes aplican los marcos conceptuales previamente asimilados para estructurar y diseñar soluciones a problemas complejos en binomios o ternas. El instructor recorre los espacios de trabajo desempeñando un papel de consultor de alto nivel, interviniendo de manera quirúrgica mediante andamiajes dinámicos únicamente en aquellos equipos que demuestren bloqueos procedimentales, maximizando el aprovechamiento y la autonomía estudiantil." }
+      ],
+      AC: [
+        { t: "Células de Aprendizaje con Roles Interdependientes Especializados", d: "Organizar al grupo de estudiantes en células de trabajo deliberadamente heterogéneas en cuanto a estilos de aprendizaje y habilidades técnicas. A cada miembro se le asigna un rol formal, explícito y estrictamente intransferible: Coordinador de Calidad Metodológica, Líder de Evidencias Digitales, Gestor del Tiempo Pedagógico o Portavoz Técnico de Resultados. El diseño de la tarea asegura una interdependencia positiva absoluta, lo que significa que la entrega final solo puede consolidarse si cada rol cumple sus entregables individuales, mitigando el fenómeno de los participantes pasivos en trabajos grupales." },
+        { t: "Dinámicas de Co-Creación Guiada y Paradas Técnicas de Auditoría", d: "Segmentar las actividades colaborativas complejas en bloques intensivos de trabajo técnico de 25 minutos, interrumpidos estratégicamente por una 'parada técnica de control' de 5 minutos. Durante este breve lapso intermedio, cada célula de aprendizaje tiene la obligación de enviar un delegado o auditor al equipo vecino para revisar de manera cruzada los avances construidos hasta el momento. Esta dinámica fomenta el desarrollo de habilidades de consultoría, promueve la retroalimentación formativa inmediata entre pares y ejercita la adaptabilidad colectiva del grupo ante nuevas perspectivas." },
+        { t: "Cierre Cohesivo Estructurado y Unificación de Criterios Técnicos", d: "Establecer paneles de discusión finales donde cada una de las células colaborativas confronta sus hallazgos, prototipos o conclusiones frente a la plenaria general del grupo. El debate es conducido por el instructor a través del planteamiento de preguntas detonantes de alta complejidad diseñadas específicamente para forzar la síntesis teórica, la identificación de puntos de convergencia metodológica y la institucionalización de las mejores prácticas descubiertas por los alumnos." }
+      ],
+      GAM: [
+        { t: "Mecánicas de Juego Avanzadas para el Enganche Sostenido", d: "Transformar la estructura convencional de la unidad didáctica en un mapa de misiones de aprendizaje secuenciales, donde la entrega tradicional de tareas se sustituye formalmente por la acumulación dinámica de Puntos de Experiencia (XP). El diseño instruccional permite que los estudiantes autogestionen su avance para desbloquear niveles de conocimiento especializado, insignias de maestría técnica reconocidas en el grupo y privilegios académicos específicos (como extensiones de entregas o pistas metodológicas), vinculando la motivación intrínseca con el progreso académico observable." },
+        { t: "Dinámicas de Retroalimentación Inmediata y Desafíos Contrarreloj", d: "Introducir de manera estratégica retos rápidos y desafíos de conocimiento individuales o grupales al inicio de la sesión mediante herramientas tecnológicas interactivas. Estos desafíos operan bajo dinámicas de tiempo limitado y están diseñados para reactivar estructuras de conocimiento previas de forma lúdica. Los estudiantes pueden visualizar paneles de resultados o tablas de posiciones anónimas que estimulan una competencia sana, permitiendo al mismo tiempo una autoevaluación instantánea de su estado de comprensión actual." },
+        { t: "Sistemas de Evaluación Formativa Basados en Reintentos y Resiliencia", d: "Reconfigurar los instrumentos de evaluación formativa de bajo impacto para que operen bajo un esquema de 'intentos múltiples' o 'sistemas de vidas' inspirados en mecánicas lúdicas. Esta aproximación pedagógica modifica radicalmente la percepción del error en el ámbito académico, transformándolo de una penalización punitiva definitiva a un eslabón natural, necesario y valioso dentro del bucle de retroalimentación para la mejora técnica continua." }
+      ],
+      PROY: [
+        { t: "Diseño de Proyectos de Alto Impacto Orientados a Productos Públicos", d: "Plantear el desarrollo de un proyecto integrador de largo alcance que culmine de forma obligatoria en la creación de un producto tangible de utilidad real para el entorno social o industrial (un prototipo funcional, un artículo de divulgación científica, un desarrollo de software o un plan de intervención comunitaria). El avance del proyecto se monitorea a través de metodologías de gestión ágil, dividiendo los entregables en fases incrementales calendarizadas que simulan con precisión los entornos profesionales reales." },
+        { t: "Andamiaje Técnico Especializado y Mentorías de Calidad de Producto", d: "Establecer y respetar bloques de tiempo exclusivos dentro de la planeación didáctica para el desarrollo de sesiones de mentoría especializada en el aula. En estos espacios, el instructor abandona su rol tradicional para actuar como un consultor técnico sénior, auditando rigurosamente los avances parciales de cada equipo, guiando la detección y corrección de fallas críticas en el diseño, arquitectura o fundamentación teórica antes de la fase de entrega definitiva." },
+        { t: "Defensa Metodológica Final ante Paneles de Evaluación Externa", d: "Organizar una sesión de cierre donde la presentación final del producto desarrollado se ejecuta ante un sínodo simulado, un panel de expertos invitados o una audiencia real vinculada con la problemática abordada. Los estudiantes deben defender con un lenguaje técnico impecable, rigor metodológico y bases científicas sólidas la viabilidad, pertinencia e impacto de su propuesta, respondiendo a cuestionamientos críticos en tiempo real." }
+      ],
+      RE: [
+        { t: "Pauta DUA: Diversificación Perceptiva y Accesibilidad Universal de Contenidos", d: "Diseñar y estructurar los contenidos fundamentales del curso garantizando la presencia obligatoria de canales de representación duales y complementarios para eliminar cualquier barrera de aprendizaje. Cada núcleo temático debe presentarse simultáneamente a través de textos escritos con una estricta jerarquía visual, infografías de alta síntesis conceptual para el canal visual, explicaciones complementarias en formatos de audio nítidos y esquemas digitales interactivos manipulables, permitiendo que cada estudiante configure el acceso a la información según sus capacidades de procesamiento perceptivo." }
+      ],
+      AC_DUA: [
+        { t: "Pauta DUA: Flexibilidad Multimodal en la Construcción y Autoría de Evidencias", d: "Ofrecer a la población estudiantil opciones diversificadas de expresión para la entrega de las evidencias de aprendizaje requeridas en las rúbricas de evaluación. En lugar de imponer un formato único y rígido, se permite que el alumno demuestre el dominio pleno de la competencia seleccionando entre modalidades como un ensayo técnico estructurado por escrito, una defensa argumentativa oral grabada en video, un modelo tridimensional práctico o un mapa conceptual dinámico hiperviculado, garantizando equidad metodológica." }
+      ],
+      IM: [
+        { t: "Pauta DUA: Optimización del Enganche y de la Autonomía Motivacional Colectiva", d: "Estructurar el clima del aula minimizando de forma activa los factores de distracción o amenazas psicológicas que puedan mermar el compromiso estudiantil. Las actividades de aprendizaje se diseñan ofreciendo un margen de elección autónoma en los temas a abordar, promoviendo que los alumnos vinculen los objetivos instruccionales de la institución directamente con sus propios contextos geográficos, culturales, identitarios o intereses profesionales inmediatos." }
+      ],
+      EQU: [
+        { t: "Ajustes Razonables, Equidad Instruccional y Accesibilidad de Criterio", d: "Planificar y ejecutar ajustes razonables preventivos en el diseño de todos los materiales didácticos digitales de la asignatura, asegurando total compatibilidad con lectores de pantalla y tecnologías de asistencia. Asimismo, se integran subtítulos precisos en cualquier recurso audiovisual y se establecen cronogramas con plazos de tiempo extendidos y flexibles para las evaluaciones de aquellos estudiantes que presenten ritmos diferenciados de procesamiento cognitivo." }
+      ],
+      REF: [
+        { t: "Metacognición: Implementación de Bitácoras de Cierre Reflexivo Estructurado", d: "Destinar de manera sistemática e inamovible los últimos 7 minutos de cada jornada académica para que el estudiante complete en silencio un diario reflexivo estructurado de autogestión cognitiva. El instrumento fuerza al alumno a responder con rigor técnico tres interrogantes fundamentales: ¿Qué procesos de pensamiento específicos activé hoy para asimilar este concepto? ¿Cuál fue el obstáculo teórico más complejo que encaré y qué estrategia apliqué para superarlo? ¿Cómo puedo transferir este aprendizaje a otros campos prácticos?" }
+      ],
+      MON: [
+        { t: "Monitoreo Formativo Riguroso: Andamiaje de Autoevaluación Regulada en Vivo", d: "Suministrar de manera obligatoria listas de cotejo detalladas y matrices de criterios explícitos con anterioridad al inicio de cualquier actividad práctica. Los estudiantes están metodológicamente obligados a realizar pausas de autoevaluación programadas a la mitad del proceso de desarrollo, contrastando objetivamente sus avances parciales con ejemplos de excelencia provistos por el instructor, permitiéndoles corregir desviaciones en su ruta de aprendizaje de forma oportuna." }
+      ],
+      PLA: [
+        { t: "Metacognición: Matrices de Autogestión Estratégica y Planificación del Tiempo", d: "Antes de arrancar con el desarrollo de una entrega académica compleja o de larga duración, los estudiantes tienen la obligación de elaborar y someter a revisión un plan de trabajo estratégico personalizado. En esta plantilla de planificación, deben estimar con realismo las horas necesarias para cada etapa, mapear los recursos de aprendizaje críticos requeridos y establecer formalmente planes de contingencia viables frente a posibles cuellos de botella instruccionales." }
+      ],
+      CRIT: [
+        { t: "Pensamiento Crítico Dirigido: Cuestionamiento Socrático y Deconstrucción de Sesgos", d: "Integrar debates académicos semanales estructurados bajo las reglas del método socrático y la duda metódica. Los estudiantes son desafiados a defender posturas argumentativas diametralmente opuestas a sus convicciones personales, obligándolos a identificar falacias lógicas formales e informales en textos científicos o notas informativas, deconstruyendo de manera rigurosa los sesgos cognitivos presentes en los discursos convencionales." }
+      ]
+    };
+
+    let datosMemoriaPDF = {}; 
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const inputFecha = document.getElementById("fecha-matriz");
+      if (inputFecha) {
+        const hoy = new Date();
+        inputFecha.value = hoy.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    });
+
+    function irAlConfigurador() {
+      document.getElementById("seccionInformacion").style.display = "none";
+      document.getElementById("seccionEstrategias").style.display = "block";
+    }
+
+    function irAInformacion() {
+      document.getElementById("seccionEstrategias").style.display = "none";
+      document.getElementById("panelResultados").style.display = "none";
+      document.getElementById("seccionInformacion").style.display = "block";
+    }
+
+    function generarMatrizEstrategicas() {
+      const docente = document.getElementById("docente").value.trim();
+      const asignatura = document.getElementById("asignatura").value.trim();
+
+      if (!docente || !asignatura) {
+        alert("Por favor, complete los datos del Instructor y la Asignatura correspondientes.");
+        return;
+      }
+
+      const met = document.getElementById("metodologia").value;
+      const dua = document.getElementById("objetivoDua").value;
+      const metaco = document.getElementById("enfoqueMetacognicion").value;
+
+      datosMemoriaPDF = {
+        docente: docente.toUpperCase(),
+        asignatura: asignatura.toUpperCase(),
+        fecha: document.getElementById("fecha-matriz").value,
+        estrategias: []
+      };
+
+      const estMetodologia = catalogoEstrategias[met]; 
+      
+      let estDua = catalogoEstrategias[dua];
+      if (dua === "AC") estDua = catalogoEstrategias["AC_DUA"];
+      
+      const estMetacognicion = catalogoEstrategias[metaco];
+
+      estMetodologia.forEach(est => datosMemoriaPDF.estrategias.push(est));
+      estDua.forEach(est => datosMemoriaPDF.estrategias.push(est));
+      estMetacognicion.forEach(est => datosMemoriaPDF.estrategias.push(est));
+
+      const contenedor = document.getElementById("contenedorPropuestas");
+      contenedor.innerHTML = ""; 
+
+      datosMemoriaPDF.estrategias.forEach(item => {
+        contenedor.innerHTML += `
+          <div class="estrategia-item">
+            <div class="estrategia-titulo">🔹 ${item.t}</div>
+            <div style="font-size: 14px; color: #cbd5e1; line-height: 1.6; text-align: justify;">${item.d}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById("panelResultados").style.display = "block";
+      document.getElementById("panelResultados").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function descargarMatrizPDF() {
+      const contenedorPDF = document.createElement("div");
+      contenedorPDF.style.position = "absolute";
+      contenedorPDF.style.left = "-9999px";
+      contenedorPDF.style.padding = "40px";
+      contenedorPDF.style.fontFamily = "Arial, sans-serif";
+      contenedorPDF.style.color = "#1e293b";
+      contenedorPDF.style.backgroundColor = "#ffffff";
+      contenedorPDF.style.width = "750px";
+
+      let filasEstrategiasHTML = "";
+      datosMemoriaPDF.estrategias.forEach(item => {
+        filasEstrategiasHTML += `
+          <tr style="background-color: #ffffff;">
+            <td style="padding: 14px; border: 1px solid #cbd5e1; font-weight: bold; color: #0077b6; width: 35%; vertical-align: top; font-size: 13px;">${item.t}</td>
+            <td style="padding: 14px; border: 1px solid #cbd5e1; text-align: justify; line-height: 1.6; font-size: 13px; color: #334155;">${item.d}</td>
+          </tr>
+        `;
+      });
+
+      contenedorPDF.innerHTML = `
+        <div style="border: 2px solid #00b4d8; padding: 30px; border-radius: 8px; background-color: #ffffff;">
+          <h2 style="color: #0077b6; text-align: center; margin-top: 0; border-bottom: 2px solid #00b4d8; padding-bottom: 15px; font-size: 20px;">
+            MATRIZ INSTITUCIONAL DE PLANEACIÓN Y ESTRATEGIAS DIDÁCTICAS
+          </h2>
+          
+          <p style="font-size: 12px; color: #64748b; margin-top: 10px; text-align: center;"><strong>Sistema de Optimización Instruccional Avanzada • A2G</strong></p>
+          
+          <table style="width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 13px;">
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold; width: 35%;">Instructor / Docente:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #ffffff;">${datosMemoriaPDF.docente}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Asignatura / Módulo:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #ffffff;">${datosMemoriaPDF.asignatura}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Fecha de Emisión:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #ffffff;">${datosMemoriaPDF.fecha}</td>
+            </tr>
+          </table>
+
+          <h3 style="color: #0077b6; margin-top: 30px; font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Configuración de Acciones y Resultados Extrapolados</h3>
+          
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 15px;">
+            <thead>
+              <tr style="background-color: #f1f5f9; color: #334155;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1; text-align: left; width: 35%;">Dimensión Dinámica</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1; text-align: left;">Sugerencias y Desglose Técnico Aplicado</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filasEstrategiasHTML}
+            </tbody>
+          </table>
+
+          <div style="margin-top: 35px; background-color: #f8fafc; border-left: 4px solid #00b4d8; padding: 15px; font-size: 12px; color: #475569; text-align: justify; line-height: 1.5;">
+            <strong>Nota de Validación:</strong> Las propuestas contenidas en esta matriz siguen las pautas metodológicas de inclusión del Diseño Universal para el Aprendizaje (DUA) y enfoques de metacognición avanzada para optimizar los flujos institucionales en el aula.
+          </div>
+
+          <!-- CORRECCIÓN DE PIE DE FIRMA SOLICITADA -->
+          <div style="margin-top: 80px; text-align: center;">
+            <div style="width: 250px; margin: 0 auto; border-top: 1px solid #475569; padding-top: 8px; font-size: 13px; font-weight: bold; color: #475569;">
+              Firma del Instructor
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(contenedorPDF);
+
+      const opcionesImpresion = {
+        margin:       15,
+        filename:     `Matriz_Estrategias_${datosMemoriaPDF.asignatura.replace(/\s+/g, '_')}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, backgroundColor: '#ffffff', useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      setTimeout(() => {
+        html2pdf().set(opcionesImpresion).from(contenedorPDF).save().then(() => {
+          document.body.removeChild(contenedorPDF);
+        });
+      }, 350);
+    }
+  </script>
+</body>
+</html>

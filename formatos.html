@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>A2G</title>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    /* --- CONFIGURACIÓN GENERAL DEL FONDO OSCURO DE LA APP --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a; /* Fondo oscuro profundo */
+      color: #f8fafc;
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* --- TARJETA OSCURA CON BORDE DE ACENTO MORADO INSTITUCIONAL --- */
+    .card {
+      background-color: #1e293b; 
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      position: relative;
+      color: #ffffff;
+      border-left: 6px solid #a855f7; 
+      border-top: none; 
+    }
+    
+    /* --- CABECERA Y SECCIÓN INFORMATIVA (PÁGINA 1) --- */
+    .cabecera-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .title-area h2 {
+      font-size: 1.75rem;
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .title-area small {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .info-body p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin: 14px 0;
+    }
+
+    .info-body strong {
+      color: #ffffff; 
+    }
+
+    /* --- BADGE MORADO INSTITUCIONAL --- */
+    .badge-pdf-info {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.15); 
+      color: #c084fc; 
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin: 15px 0 25px 0;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    /* --- FORMULARIO CONFIGURADOR (VISTA 2) --- */
+    #seccionConfiguracion {
+      display: none; 
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a; 
+      color: #ffffff;
+      box-sizing: border-box;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #a855f7; 
+    }
+
+    /* --- BOTONES DE ACCIÓN --- */
+    .btn-action {
+      background-color: #0f172a; 
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .btn-action:hover {
+      background-color: #1e293b;
+      border-color: #a855f7; 
+    }
+
+    .btn-action span.arrow {
+      font-size: 1.25rem;
+      color: #a855f7; 
+    }
+
+    .btn-volver {
+      width: auto;
+      background-color: #0f172a;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-volver:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-config-submit {
+      background-color: #a855f7;
+      color: #ffffff;
+      border: none;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    .btn-config-submit:hover { background-color: #9333ea; }
+
+    .btn-pdf {
+      background-color: #10b981;
+      border: none;
+      justify-content: center;
+      margin-top: 25px;
+    }
+    .btn-pdf:hover { background-color: #059669; }
+
+    #panelResultados {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+    }
+
+    .resultado-item {
+      background: #0f172a; 
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    
+    <div id="seccionInformacion" class="info-body">
+      <div class="cabecera-info">
+        <div class="title-area">
+          <h2>📁 Banco de Formatos Avanzados</h2>
+          <small>(Compendio de Instrumentos Curriculares)</small>
+        </div>
+        <button type="button" class="btn-volver" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+      
+      <p><strong>Población Objetivo:</strong> Coordinadores institucionales, evaluadores de planes educativos y docentes.</p>
+      <p><strong>Densidad del Documento:</strong> Matrices robustas extendidas, compuestas por tablas exhaustivas que garantizan hojas densas y completas listas para el llenado en campo físico.</p>
+      <p><strong>Criterios Técnicos:</strong> 12 Modelos curriculares reestructurados con guías metodológicas aplicadas y control de validez.</p>
+      
+      <div class="badge-pdf-info">Contiene un Compendio Masivo de 12 Hojas de Alta Densidad Evaluativa</div>
+      
+      <button type="button" class="btn-action" onclick="irAlConfigurador()">
+        <span>Configurar e Imprimir Banco</span> <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div id="seccionConfiguracion">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #334155; padding-bottom: 15px;">
+        <h3 style="margin: 0; color: #ffffff; font-size: 1.3rem;">Ficha de Selección de Instrumentos</h3>
+        <button type="button" class="btn-volver" onclick="irAInformacion()">← Volver</button>
+      </div>
+
+      <form id="formatos-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="evaluador">Nombre del Evaluador / Institución:</label>
+          <input type="text" id="evaluador" placeholder="Ej. Dirección de Evaluación y Currículo A2G" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="programa">Programa Académico / Asignatura:</label>
+          <input type="text" id="programa" placeholder="Ej. Tronco Común e Instrumentación de Competencias" required>
+        </div>
+
+        <button type="button" class="btn-action btn-config-submit" onclick="procesarSeleccionFormatos()">
+          <span>Compilar Estructuras Robustas</span> <span>⚙️</span>
+        </button>
+      </form>
+    </div>
+
+    <div id="panelResultados">
+      <div id="contenedorPropuestas"></div>
+      <button type="button" class="btn-action btn-pdf" id="btnPdf" onclick="descargarBancoFormatosPDF()">
+        <span>Descargar Compendio de 12 Hojas Llenas (PDF)</span> <span>📥</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let datosMemoriaPDF = { evaluador: "", programa: "" };
+
+    function irAlConfigurador() {
+      document.getElementById("seccionInformacion").style.display = "none";
+      document.getElementById("seccionConfiguracion").style.display = "block";
+      document.getElementById("panelResultados").style.display = "none";
+    }
+
+    function irAInformacion() {
+      document.getElementById("seccionConfiguracion").style.display = "none";
+      document.getElementById("seccionInformacion").style.display = "block";
+      document.getElementById("panelResultados").style.display = "none";
+    }
+
+    function procesarSeleccionFormatos() {
+      const evalVal = document.getElementById("evaluador").value.trim();
+      const progVal = document.getElementById("programa").value.trim();
+
+      if (!evalVal || !progVal) {
+        alert("Por favor complete los campos obligatorios.");
+        return;
+      }
+
+      datosMemoriaPDF.evaluador = evalVal;
+      datosMemoriaPDF.programa = progVal;
+
+      const contenedor = document.getElementById("contenedorPropuestas");
+      contenedor.innerHTML = `
+        <div class="resultado-item">
+          <div style="font-weight:bold; color:#a855f7; font-size:1.1rem; margin-bottom:10px; border-left:4px solid #a855f7; padding-left:10px;">Compendio Listo para Generación Directa</div>
+          <p style="font-size:0.95rem; color:#cbd5e1; line-height:1.6; margin:0;">Se han estructurado los 12 diseños curriculares y evaluativos de forma expandida. El sistema ha distribuido reactivos y tablas densas para rellenar completamente cada una de las 12 hojas físicas.</p>
+        </div>
+      `;
+
+      document.getElementById("seccionConfiguracion").style.display = "none";
+      document.getElementById("panelResultados").style.display = "block";
+    }
+
+    /* --- EXPORTACIÓN DE HOJAS CON ALTA DENSIDAD DE CONTENIDO (MISMAS CONSTANTES DE TU CÓDIGO EXITOSO) --- */
+    function descargarBancoFormatosPDF() {
+      const contenedorPDF = document.createElement('div');
+      contenedorPDF.id = 'bloque-impresion-masiva';
+      
+      // Estilos reutilizables para optimizar el código HTML inyectado
+      const stylePage = 'page-break-after: always; padding: 15px; box-sizing: border-box; font-family: Arial, sans-serif; color: #333333; background-color: #ffffff;';
+      const headerBox = 'border-left: 5px solid #a855f7; padding-left: 10px; margin-bottom: 12px;';
+      const metaText = 'font-size: 10px; color: #475569; display:block; margin-top:2px;';
+      const tableLayout = 'width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10px;';
+      const thStyle = 'border: 1px solid #cbd5e1; padding: 7px; background-color: #f1f5f9; text-align: left; font-weight: bold; color: #1e293b;';
+      const tdStyle = 'border: 1px solid #cbd5e1; padding: 12px 7px;';
+      const linesContainer = 'border: 1px solid #cbd5e1; padding: 12px; font-size: 10px; line-height: 2.2; color: #64748b; background-color:#fafafa; margin-top:10px;';
+
+      contenedorPDF.innerHTML = `
+        <div style="background-color: #ffffff;">
+          
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 1: MATRIZ DE RÚBRICA ANALÍTICA SOCIOFORMATIVA</h2>
+              <span style="${metaText}">Programa: ${datosMemoriaPDF.programa} | Evaluador: ${datosMemoriaPDF.evaluador}</span>
+            </div>
+            <p style="font-size:10px; text-align:justify; margin: 5px 0;"><strong>Instrucciones:</strong> Valore el nivel de desempeño alcanzado marcando el casillero correspondiente y compute el puntaje final en la columna derecha.</p>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:22%;">Dimensión Curricular</th><th style="${thStyle}">Receptivo (Bajo)</th><th style="${thStyle}">Autónomo (Medio)</th><th style="${thStyle}">Estratégico (Alto)</th><th style="${thStyle} width:10%;">Puntaje</th></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">1. Apropiación Conceptual</td><td style="${tdStyle}">Identifica nociones aisladas del marco conceptual sin articulación.</td><td style="${tdStyle}">Explica conceptos centrales aplicando terminología adecuada.</td><td style="${tdStyle}">Vincula y deconstruye teorías complejas resolviendo problemas.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">2. Calidad de Ejecución</td><td style="${tdStyle}">Sigue el protocolo con errores repetitivos o requiere supervisión.</td><td style="${tdStyle}">Desarrolla el procedimiento de forma autónoma y fluida.</td><td style="${tdStyle}">Optimiza la técnica adaptándola a incidentes imprevistos.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">3. Pensamiento Crítico</td><td style="${tdStyle}">Reporta datos de forma lineal sin emitir juicios o propuestas.</td><td style="${tdStyle}">Analiza contradicciones básicas del entorno de trabajo.</td><td style="${tdStyle}">Estructura planes predictivos de alta viabilidad técnica.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">4. Coherencia Curricular</td><td style="${tdStyle}">Alinea objetivos con actividades de manera parcial.</td><td style="${tdStyle}">Garantiza consistencia entre metas, medios y evaluación.</td><td style="${tdStyle}">Innova en metodologías disruptivas con impacto social.</td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Retroalimentación Específica del Evaluador:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 2: LISTA DE COTEJO DE VERIFICACIÓN OPERATIVA</h2>
+              <span style="${metaText}">Auditoría de Cumplimiento Técnico Rígido y Lineamientos de Bioseguridad</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:70%;">Indicador Obligatorio de Verificación Directa</th><th style="${thStyle} text-align:center; width:15%;">CUMPLE (SÍ)</th><th style="${thStyle} text-align:center; width:15%;">NO CUMPLE</th></tr>
+              <tr><td style="${tdStyle}">1. Efectúa lavado de manos clínico o higienización según normatividad internacional.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">2. Realiza la apertura y cotejo de la documentación de identidad del usuario o expediente.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">3. Dispone y ordena los insumos materiales en la mesa de trabajo respetando áreas estériles.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">4. Describe verbalmente el procedimiento al usuario con lenguaje asertivo y claro.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">5. Ejecuta la técnica principal sin desviaciones con respecto al estándar manual regulado.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">6. Descarta los residuos biológico-infecciosos o peligrosos en los contenedores normativos.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">7. Registra de forma oportuna e inmediata los hallazgos en la bitácora institucional oficial.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Registro de Incidencias Técnicas / Justificación de Reactivos Omitidos:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 3: ESCALA DE ESTIMACIÓN DE APTITUDES Y FRECUENCIA</h2>
+              <span style="${metaText}">Ponderación Procedural Graduada | Rango: 1 (Deficiente) al 5 (Excelente)</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle}">Criterio de Desempeño Operacional</th><th style="${thStyle} text-align:center; width:8%;">1</th><th style="${thStyle} text-align:center; width:8%;">2</th><th style="${thStyle} text-align:center; width:8%;">3</th><th style="${thStyle} text-align:center; width:8%;">4</th><th style="${thStyle} text-align:center; width:8%;">5</th></tr>
+              <tr><td style="${tdStyle}">1. Muestra precisión psicomotriz fina durante la manipulación del instrumental especializado.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">2. Optimiza el uso del tiempo asignado, concluyendo las tareas dentro de la ventana planeada.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">3. Integra conocimientos de ciencias básicas y fundamentos teóricos al resolver la simulación.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">4. Demuestra resiliencia y control emocional ante la falla simulada de insumos o cambios de pauta.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">5. Colabora de manera activa distribuyendo cargas de trabajo con otros evaluados si se requiere.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">6. Aplica pautas ergonómicas de postura y resguardo de la integridad física propia y del usuario.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Plan de Acción Inmediato para la Mejora del Puntaje Graduado:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 4: BITÁCORA Y DIARIO DE CAMPO OBSERVACIONAL</h2>
+              <span style="${metaText}">Registro Cualitativo de Deconstrucción de Prácticas e Incidentes Críticos</span>
+            </div>
+            <div style="${linesContainer} min-height: 150px;">
+              <strong>1. Descripción Objetiva y Fenomenológica de los Hechos (Sin emitir juicios previos):</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br><br>
+              <strong>2. Análisis Crítico, Interpretación Teórica y Contraste Curricular:</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br><br>
+              <strong>3. Propuestas Académicas Metacognitivas y Acuerdos de Transformación:</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________
+            </div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 5: GUÍA DE AUDITORÍA Y CONTROL DE PORTAFOLIO DE EVIDENCIAS</h2>
+              <span style="${metaText}">Validación de Productos Físicos y Digitales de Aprendizaje Coherente</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:40%;">Evidencia Solicitada en el Currículo</th><th style="${thStyle} width:20%; text-align:center;">Entregado (SÍ/NO)</th><th style="${thStyle} width:20%; text-align:center;">Calidad / Estructura</th><th style="${thStyle} width:20%; text-align:center;">Ponderación (0-10)</th></tr>
+              <tr><td style="${tdStyle}">1. Ensayos argumentativos e informes técnicos.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">2. Mapas conceptuales integradores y resúmenes.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">3. Reportes de prácticas en simulador o laboratorios.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">4. Evaluaciones formativas previas firmadas.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">5. Proyecto integrador final de resolución de entorno.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Criterios de Corrección Requeridos para Autorizar el Portafolio:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 6: MATRIZ DE COEVALUACIÓN PARA EQUIPOS COLABORATIVOS</h2>
+              <span style="${metaText}">Valoración Horizontal de Desempeño Interpersonal y Compromiso Ético</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle}">Criterio de Interacción Socioformativa</th><th style="${thStyle} width:18%;">Integrante A</th><th style="${thStyle} width:18%;">Integrante B</th><th style="${thStyle} width:18%;">Integrante C</th></tr>
+              <tr><td style="${tdStyle}">1. Demuestra puntualidad y asiste de forma activa a las mesas colectivas de trabajo.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">2. Aporta material con calidad técnica, fundamentado en el acervo bibliográfico oficial.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">3. Escucha de manera asertiva las críticas constructivas de sus pares sin mostrar conflicto.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">4. Cumple con los entregables asignados dentro de los plazos internos fijados por el grupo.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">5. Lidera con ética y empatía la resolución de incidentes internos o divisiones cognitivas.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Acuerdos Colectivos Logrados tras la Sesión de Coevaluación:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 7: ESCALA VALORATIVA DE ACTITUDES Y CÓDIGO ÉTICO</h2>
+              <span style="${metaText}">Evaluación de Rasgos de Carácter e Idoneidad Deontológica Profesional</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle}">Dimensión Actitudinal Observada</th><th style="${thStyle} width:15%; text-align:center;">Nunca</th><th style="${thStyle} width:15%; text-align:center;">Ocasional</th><th style="${thStyle} width:15%; text-align:center;">Siempre</th></tr>
+              <tr><td style="${tdStyle}">1. Presenta un uniforme limpio, completo y respeta los lineamientos estéticos formales.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">2. Resguarda de forma absoluta la confidencialidad de la información y privacidad del usuario.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">3. Se dirige a los docentes, personal de apoyo y compañeros con respeto irrestricto.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">4. Antepone el bienestar del usuario y los lineamientos colectivos ante intereses personales.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle}">5. Admite de manera honesta errores u omisiones técnicas informando de inmediato a su superior.</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Dictamen Actitudinal / Recomendaciones de Orientación Deontológica:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 8: HOJA DE EVALUACIÓN DE ESTACIONES INTEGRALES (ECOE)</h2>
+              <span style="${metaText}">Rúbrica de Estación de Alta Fidelidad en Simuladores Clínicos u Operativos</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:10%;">Paso</th><th style="${thStyle} width:65%;">Acción Crítica en la Estación de Evaluación</th><th style="${thStyle} text-align:center; width:25%;">Nivel de Destreza (0-5)</th></tr>
+              <tr><td style="${tdStyle} text-align:center;">A</td><td style="${tdStyle}">Interroga al paciente simulado buscando factores de riesgo epidemiológico específicos.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} text-align:center;">B</td><td style="${tdStyle}">Establece un juicio diagnóstico inicial basado en la anamnesis estructurada previa.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} text-align:center;">C</td><td style="${tdStyle}">Selecciona e interpreta los auxiliares de diagnóstico pertinentes para confirmar el caso.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} text-align:center;">D</td><td style="${tdStyle}">Instaura la terapéutica o maniobra correctiva inmediata con apego estricto a las guías clínicas.</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} text-align:center;">E</td><td style="${tdStyle}">Demuestra manejo del estrés y comunicación clara con el paciente durante crisis agudas.</td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Comentarios Específicos sobre la Estación Evaluada:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 9: FORMATO DE VALORACIÓN DE EXPOSICIONES ORALES DE PROYECTOS</h2>
+              <span style="${metaText}">Evaluación de ExpresiónCorporal, Recursos Gráficos y Defensa de Evidencias</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:35%;">Criterio de Comunicación</th><th style="${thStyle}">Desempeño Insuficiente</th><th style="${thStyle}">Desempeño Competente</th></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">1. Dominio Conceptual</td><td style="${tdStyle}">Lee textos extensos de diapositivas sin explicar la esencia temática.</td><td style="${tdStyle}">Expone de manera fluida, responde dudas y fundamenta teóricamente.</td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">2. Recursos Visuales</td><td style="${tdStyle}">Satura las láminas de texto ilegible, sin esquemas o tipografía errónea.</td><td style="${tdStyle}">Usa organizadores gráficos sintéticos con alto contraste cromático.</td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">3. Lenguaje Kinésico</td><td style="${tdStyle}">Permanece estático, evita contacto visual o usa muletillas de forma continua.</td><td style="${tdStyle}">Modula la voz, despliega lenguaje corporal asertivo y retiene audiencia.</td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">4. Argumentación Técnica</td><td style="${tdStyle}">No soporta los cuestionamientos del sínodo o evade responder de fondo.</td><td style="${tdStyle}">Defiende su tesis con evidencias cuantitativas sustentadas y reales.</td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Notas Adicionales del Jurado / Sínodo Evaluador:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 10: INSTRUMENTO DE EVALUACIÓN PARA ESQUEMAS Y MAPAS CONCEPTUALES</h2>
+              <span style="${metaText}">Jerarquización del Conocimiento, Conectores Lógicos y Densidad de Ideas</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><th style="${thStyle} width:30%;">Criterio Estructural</th><th style="${thStyle} width:20%; text-align:center;">No Desarrollado (0)</th><th style="${thStyle} width:20%; text-align:center;">En Proceso (5)</th><th style="${thStyle} width:20%; text-align:center;">Consolidado (10)</th></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">1. Jerarquía Lógica</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">2. Uso de Conectores</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">3. Síntesis de Conceptos</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">4. Claridad y Estética</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight:bold;">5. Bibliografía de Soporte</td><td style="${tdStyle}"></td><td style="${tdStyle}"></td><td style="${tdStyle}"></td></tr>
+            </table>
+            <div style="${linesContainer}"><strong>Sugerencias para el Rediseño Metodológico del Esquema:</strong><br>____________________________________________________________________________________________________<br>____________________________________________________________________________________________________</div>
+          </div>
+
+          <div style="${stylePage}">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 11: CUESTIONARIO COMPLETO DE AUTOEVALUACIÓN METACOGNITIVA</h2>
+              <span style="${metaText}">Fomento de la Autorreflexión y Concientización Crítica del Aprendizaje Futuro</span>
+            </div>
+            <div style="${linesContainer} min-height: 180px;">
+              <strong>1. ¿Qué vacíos conceptuales específicos logré detectar durante la ejecución autónoma de la práctica?</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br><br>
+              <strong>2. ¿De qué manera los conocimientos previos facilitaron u obstaculizaron la adopción de las nuevas directrices?</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br><br>
+              <strong>3. ¿Qué acciones concretas implementaré de forma inmediata para mitigar las fallas técnicas detectadas?</strong><br>
+              ____________________________________________________________________________________________________<br>
+              ____________________________________________________________________________________________________<br><br>
+              <strong>4. Compromiso de Calidad Académica firmado por el estudiante evaluado:</strong><br>
+              ____________________________________________________________________________________________________
+            </div>
+          </div>
+
+          <div style="padding: 15px; box-sizing: border-box; font-family: Arial, sans-serif; color: #333333; background-color: #ffffff;">
+            <div style="${headerBox}">
+              <h2 style="color: #9333ea; margin: 0; font-size: 15px;">DISEÑO 12: FICHA DE REGISTRO ANECDÓTICO INTEGRADO INDIVIDUAL</h2>
+              <span style="${metaText}">Bitácora de Eventos Extraordinarios, Conductas Disruptivas o Logros Excepcionales</span>
+            </div>
+            <table style="${tableLayout}">
+              <tr><td style="${tdStyle} font-weight: bold; width: 25%;">Estudiante / Código:</td><td style="${tdStyle}"></td><td style="${tdStyle} font-weight: bold; width: 15%;">Fecha y Hora:</td><td style="${tdStyle}"></td></tr>
+              <tr><td style="${tdStyle} font-weight: bold; height:70px;">Descripción Detallada e Imparcial del Suceso:</td><td style="${tdStyle}" colspan="3"></td></tr>
+              <tr><td style="${tdStyle} font-weight: bold; height:70px;">Medidas Correctivas o de Estímulo Implementadas:</td><td style="${tdStyle}" colspan="3"></td></tr>
+            </table>
+
+            <div style="margin-top: 35px; background-color: #f8fafc; border-left: 4px solid #a855f7; padding: 15px; font-size: 10px; color: #475569; text-align: justify; line-height: 1.5; page-break-inside: avoid;">
+              <strong>Declaración de Validación Institucional:</strong> El presente compendio masivo constituye una evidencia formal de instrumentación didáctica homologada. Los componentes estructurales guardados en este banco observan fielmente los criterios de la metodología por competencias regulada por A2G.
+            </div>
+
+            <div style="margin-top: 55px; text-align: center; page-break-inside: avoid;">
+              <div style="width: 250px; margin: 0 auto; border-top: 1px solid #475569; padding-top: 8px; font-size: 11px; font-weight: bold; color: #475569;">
+                Firma de Autorización Curricular A2G
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      // Añadimos el nodo al body de manera oculta e idéntica a tu código previo funcional
+      document.body.appendChild(contenedorPDF);
+
+      // Parámetros exactos de renderizado y márgenes milimétricos limpios (margin: 15)
+      const opcionesImpresion = {
+        margin:       15,
+        filename:     `Banco_Formatos_Evaluativos_Masivos.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, logging: false },
+        jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      // Disparador de la librería html2pdf.js con remoción de nodo limpia al finalizar
+      html2pdf().set(opcionesImpresion).from(contenedorPDF).save().then(() => {
+        document.body.removeChild(contenedorPDF);
+      }).catch((err) => {
+        console.error("Error en la compilación del documento PDF masivo:", err);
+        if(document.getElementById('bloque-impresion-masiva')) {
+          document.body.removeChild(contenedorPDF);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

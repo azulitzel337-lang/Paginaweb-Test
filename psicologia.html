@@ -1,0 +1,237 @@
+<!DOCTYPE html> <html lang="es"> <head>
+  <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>A2G</title> <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght=700;900&family=DM+Sans:wght=400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  <style>
+    body {
+      margin: 0; padding: 0; /* Elimina los márgenes y espacios por defecto del navegador --> */
+      font-family: 'DM Sans', sans-serif; /* Aplica la tipografía DM Sans a toda la página --> */
+      background-color: #011618; /* Color de fondo oscuro de respaldo --> */
+      min-height: 100vh; /* Fuerza al cuerpo a ocupar el 100% de la altura de la pantalla --> */
+      display: flex; align-items: center; justify-content: center; /* Centra el contenido vertical y horizontalmente --> */
+      position: relative; overflow-x: hidden; /* Evita que aparezca una barra de desplazamiento horizontal --> */
+    }
+    
+    .bg-image {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija --> */
+      background: url('imagenes/fondo1.png') no-repeat center center/cover; /* Carga la imagen de fondo de tus engranajes --> */
+      z-index: 1; /* Coloca la imagen en la capa inferior primaria --> */
+    }
+    
+    /* CAPA DE SUPERPOSICIÓN: MISMO TONO VERDE ESMERALDA SUAVE DE LA PÁGINA PRINCIPAL */
+    .bg-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija --> */
+      background: linear-gradient(135deg, rgba(4, 138, 119, 0.6) 0%, rgba(2, 53, 69, 0.75) 100%); /* Degradado translúcido verde esmeralda --> */
+      z-index: 2; /* Coloca la capa verde justo encima de la imagen de fondo --> */
+    }
+    
+    .header-navigation {
+      position: absolute; top: 30px; left: 0; width: 100%; /* Lo sitúa en la parte superior ocupando todo el ancho --> */
+      display: flex; justify-content: space-between; align-items: center; /* Separa los elementos a los extremos --> */
+      padding: 0 40px; box-sizing: border-box; z-index: 100; /* Añade margen interno y lo trae al frente --> */
+    }
+    
+    .brand-title {
+      font-family: 'Playfair Display', serif; font-size: 2.8rem; /* Fuente clásica y tamaño grande --> */
+      font-weight: 900; color: #ffffff; margin: 0; /* Color blanco sin márgenes --> */
+    }
+    
+    .btn-back {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); /* Fondo muy sutil y borde fino --> */
+      color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 8px; /* Texto blanco, esquinas redondeadas --> */
+      font-weight: 500; font-size: 1rem; transition: all 0.3s ease; /* Animación de transición suave --> */
+    }
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.2); /* Se aclara ligeramente el botón al pasar el cursor --> */
+    }
+
+    .main-container {
+      max-width: 1200px; width: 100%; padding: 120px 20px 40px 20px; /* Ancho máximo y espacio superior para no chocar con el título --> */
+      position: relative; z-index: 10; /* Lo posiciona sobre las capas de fondo --> */
+      display: flex; flex-direction: column; align-items: center; gap: 35px; /* Alineación en columna con separación uniforme --> */
+    }
+    
+    .welcome-panel {
+      background: rgba(2, 25, 30, 0.4); /* Fondo oscuro semitransparente que unifica las propiedades de opacidad --> */
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); /* Efecto esmerilado de vidrio borroso --> */
+      border: 1px solid rgba(255, 255, 255, 0.12); /* Borde blanco muy delgado y elegante --> */
+      padding: 35px; border-radius: 18px; width: 100%; box-sizing: border-box; /* Espaciado interno y esquinas curvas --> */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); /* Sombra suave hacia abajo --> */
+    }
+    .welcome-panel p {
+      color: #ffffff; line-height: 1.7; text-align: justify; /* Texto blanco, justificado y con buena separación de líneas --> */
+      font-size: 1.1rem; margin: 0; /* Tamaño de letra cómodo sin márgenes extras --> */
+    }
+    
+    /* CORRECCIÓN: CAMBIADO A BLANCO PARA REFORZAR EL CONTRASTE Y LA LEGIBILIDAD */
+    .section-subtitle {
+      color: #ffffff; /* Modificado de cian a blanco puro para máxima legibilidad --> */
+      text-transform: uppercase; font-size: 1rem; /* Texto en mayúsculas completas --> */
+      font-weight: 700; letter-spacing: 2px; align-self: flex-start; margin: 10px 0 0 5px; /* Espaciado de letras ampliado --> */
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); /* Sombra negra para evitar que se pierda sobre el fondo esmeralda --> */
+    }
+
+    .areas-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Rejilla automática adaptable --> */
+      gap: 25px; width: 100%; /* Separación entre tarjetas de 25 píxeles --> */
+    }
+
+    /* BOTONES/TARJETAS DE ÁREA CONFIGURADAS CON TRANSPARENCIA DE BASE */
+    .area-card {
+      background: rgba(2, 25, 30, 0.45); /* Capa con transparencia base óptima --> */
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); /* Esmerilado interno --> */
+      padding: 30px; border-radius: 16px; box-sizing: border-box; /* Espacio interior y curvas --> */
+      display: flex; flex-direction: column; justify-content: space-between; /* Distribuye el contenido arriba y el enlace abajo --> */
+      min-height: 240px; text-decoration: none; /* Altura mínima fija y quita el subrayado general --> */
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición premium para el efecto hover --> */
+    }
+    
+    /* BORDES SUPERIORES ORIGINALES CON COLORES TEMÁTICOS IDENTIFICATIVOS */
+    .card-1 { border-top: 4px solid #2277cc; } /* Borde Azul para Inteligencia --> */
+    .card-2 { border-top: 4px solid #a233c7; } /* Borde Morado para Psicopatología --> */
+    .card-3 { border-top: 4px solid #e05511; } /* Borde Naranja para Esfera Afectiva --> */
+    .card-4 { border-top: 4px solid #e0aa11; } /* Borde Amarillo para Personalidad --> */
+    .card-5 { border-top: 4px solid #00aa66; } /* Borde Verde para Neuropsicología --> */
+
+    /* EFECTO HOVER: AL PASAR EL CURSOR SE RELLENAN COMPLETAMENTE CON SU PROPIO COLOR */
+    .card-1:hover { background: #2277cc; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(34, 119, 204, 0.4); }
+    .card-2:hover { background: #a233c7; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(162, 51, 199, 0.4); }
+    .card-3:hover { background: #e05511; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(224, 85, 17, 0.4); }
+    .card-4:hover { background: #e0aa11; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(224, 170, 17, 0.4); }
+    .card-5:hover { background: #00aa66; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 170, 102, 0.4); }
+
+    .card-top {
+      display: flex; flex-direction: column; gap: 15px; /* Alineación vertical interna para el icono y título --> */
+    }
+    
+    .card-icon {
+      font-size: 1.6rem; margin: 0; text-align: left; /* Tamaño de los emojis de los iconos --> */
+    }
+    
+    .card-title {
+      color: #ffffff; font-size: 1.25rem; font-weight: 700; /* Títulos en blanco y negrita por defecto --> */
+      margin: 0; text-align: left; line-height: 1.4; /* Alineación a la izquierda --> */
+    }
+
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; /* Separa el texto de la flecha --> */
+      margin-top: 25px; /* Margen de separación con el título superior --> */
+    }
+    
+    /* COLORES ORIGINALES DE LOS TEXTOS "INGRESAR ÁREA" */
+    .card-1 .action-text { color: #2277cc; }
+    .card-2 .action-text { color: #a233c7; }
+    .card-3 .action-text { color: #e05511; }
+    .card-4 .action-text { color: #e0aa11; }
+    .card-5 .action-text { color: #00aa66; }
+    
+    .action-text {
+      font-size: 0.9rem; font-weight: 700; text-transform: uppercase; /* Formato en mayúsculas pequeñas y gruesas --> */
+      letter-spacing: 1px; transition: color 0.3s ease; /* Transición de color rápida --> */
+    }
+    
+    /* COLORES ORIGINALES DE LAS FLECHAS */
+    .card-1 .action-arrow { color: #2277cc; }
+    .card-2 .action-arrow { color: #a233c7; }
+    .card-3 .action-arrow { color: #e05511; }
+    .card-4 .action-arrow { color: #e0aa11; }
+    .card-5 .action-arrow { color: #00aa66; }
+
+    .action-arrow {
+      font-size: 1.5rem; /* Tamaño de flecha aumentado significativamente para mayor visibilidad --> */
+      font-weight: 700; transition: all 0.3s ease; /* Transición suave de movimiento --> */
+    }
+
+    /* CAMBIO DE TEXTOS INTERNOS A BLANCO PURO CUANDO LA TARJETA ENTRA EN HOVER */
+    .area-card:hover .action-text, 
+    .area-card:hover .action-arrow {
+      color: #ffffff; /* Obliga a que todo el texto inferior pase a blanco sobre el fondo de color duro --> */
+    }
+    
+    /* EFECTO DE DESPLAZAMIENTO EXTRA EN LA FLECHA AL HACER HOVER */
+    .area-card:hover .action-arrow {
+      transform: translateX(4px); /* Mueve la flecha levemente a la derecha dando dinamismo --> */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-overlay"></div> <div class="bg-image"></div> <div class="header-navigation">
+    <h2 class="brand-title">A2G</h2>
+    <a href="index.html" class="btn-back">← Atrás</a>
+  </div>
+
+  <div class="main-container">
+    <main class="welcome-panel">
+      <p>
+        <strong>Bienvenido al Área de Psicología de A2G.</strong> Este apartado está diseñado como una suite centralizada para la administración
+         de pruebas y reactivos especializados. Aquí encontrará subáreas enfocadas en mapear de manera científica el perfil neurocognitiva, evaluar 
+         rasgos psicopatológicos clínicos, analizar la esfera afectiva y proyectar conductas comportamentales. Cada tarjeta representa una división
+          técnica dedicada a cada área; al seleccionarla por completo, ingresará a las consolas de captura donde se procesan los reactivos cuantitativos y cualitativos 
+          para la integración automatizada de sus diagnósticos profesionales.
+      </p>
+    </main>
+
+    <h3 class="section-subtitle">Sub-áreas Profesionales de Evaluación</h3>
+
+    <div class="areas-grid">
+      
+      <a href="psico-area1.html" class="area-card card-1">
+        <div class="card-top">
+          <p class="card-icon">🧠</p>
+          <h4 class="card-title">1. Inteligencia y Aptitudes Cognitivas</h4>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="psico-area2.html" class="area-card card-2">
+        <div class="card-top">
+          <p class="card-icon">🏥</p>
+          <h4 class="card-title">2. Psicopatología y Rasgos Clínicos</h4>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="psico-area3.html" class="area-card card-3">
+        <div class="card-top">
+          <p class="card-icon">❤️</p>
+          <h4 class="card-title">3. Esfera Afectiva y Estado de Ánimo</h4>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="psico-area4.html" class="area-card card-4">
+        <div class="card-top">
+          <p class="card-icon">👔</p>
+          <h4 class="card-title">4. Personalidad y Estilos Conductuales</h4>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="psico-area5.html" class="area-card card-5">
+        <div class="card-top">
+          <p class="card-icon">🔬</p>
+          <h4 class="card-title">5. Evaluación Neuropsicológica Alta</h4>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>

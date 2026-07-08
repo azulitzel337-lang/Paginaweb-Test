@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2G</title>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body { margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; background-color: #1a052e; background-image: radial-gradient(circle at 10% 10%, rgba(155, 89, 182, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(142, 68, 173, 0.12) 0%, transparent 50%); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; box-sizing: border-box; }
+    .test-container { max-width: 850px; width: 100%; background: rgba(26, 5, 46, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(155, 89, 182, 0.4); border-radius: 24px; padding: 45px; box-sizing: border-box; }
+    .nav-top { display: flex; align-items: center; margin-bottom: 25px; }
+    .btn-back { display: inline-flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-weight: 500; padding: 10px 20px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+    .btn-back:hover { color: #d4a5ff; background: rgba(155, 89, 182, 0.12); border-color: #9b59b6; transform: translateX(-4px); }
+    .relax-banner { background: linear-gradient(135deg, rgba(155, 89, 182, 0.2) 0%, rgba(26, 5, 40, 0.6) 100%); border-left: 4px solid #9b59b6; padding: 25px; border-radius: 4px 16px 16px 4px; margin-bottom: 35px; }
+    .relax-banner h4 { margin: 0 0 10px 0; color: #e8d0ff; font-size: 1.2rem; font-weight: 700; }
+    .relax-banner p { margin: 0 0 12px 0; color: #e2e8f0; line-height: 1.6; }
+    .relax-banner p.alert-text { margin: 0; color: #fff; font-weight: 500; background: rgba(155, 89, 182, 0.2); padding: 10px; border-radius: 8px; }
+    h1 { color: #ffffff; font-size: 2.1rem; margin: 0 0 10px 0; font-weight: 700; }
+    p.subtitle { color: #a0aec0; margin-bottom: 35px; }
+    .datos-paciente { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; padding-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { color: #9b59b6; font-weight: 500; }
+    .form-group input { background: rgba(255,255,255,0.03); border: 1px solid rgba(155, 89, 182, 0.3); padding: 14px 16px; border-radius: 12px; color: #fff; outline: none; }
+    .form-group input:focus { border-color: #9b59b6; box-shadow: 0 0 14px rgba(155,89,182,0.35); }
+    .pregunta-card { background: rgba(255, 255, 255, 0.01); border-left: 4px solid #9b59b6; padding: 25px; border-radius: 4px 16px 16px 4px; margin-bottom: 25px; }
+    .pregunta-texto { font-size: 1.1rem; margin-bottom: 20px; color: #f7fafc; }
+    .opciones-group { display: flex; flex-direction: column; gap: 12px; }
+    .opcion-label { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.02); padding: 15px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; }
+    .opcion-label:hover { background: rgba(155, 89, 182, 0.08); border-color: rgba(155, 89, 182, 0.3); }
+    .opcion-label input[type="radio"] { accent-color: #9b59b6; transform: scale(1.3); }
+    .btn-primary { background: linear-gradient(90deg, #9b59b6 0%, #8e44ad 100%); color: #ffffff; border: none; padding: 18px; border-radius: 14px; font-weight: 700; cursor: pointer; width: 100%; box-shadow: 0 6px 20px rgba(155, 89, 182, 0.3); }
+    
+    .btn-secondary { background: transparent; color: #9b59b6; border: 2px solid #9b59b6; padding: 18px; border-radius: 14px; font-weight: 700; cursor: pointer; display: none; justify-content: center; align-items: center; gap: 10px; width: 100%; margin-top: 25px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .btn-secondary:hover { transform: translateY(-4px); background: rgba(155, 89, 182, 0.06); box-shadow: 0 0 25px rgba(155, 89, 182, 0.5); }
+    
+    .results-panel { display: none; background: rgba(155, 89, 182, 0.08); border: 1px solid #9b59b6; padding: 30px; border-radius: 16px; margin-top: 40px; }
+    .results-panel h3 { margin: 0 0 12px 0; color: #9b59b6; font-size: 1.35rem; }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <div class="nav-top">
+      <a href="psico-area2.html" class="btn-back">← Volver al Área Anterior</a>
+    </div>
+
+    <div class="relax-banner">
+      <h4>💜 Muestra Clínica: Cuestionario Psicológico 3</h4>
+      <p>Inventario clínico enfocado en el bienestar y equilibrio psicofuncional. Explora de forma multidimensional la interacción entre variables somáticas y conductuales, aportando métricas esenciales para estructurar una aproximación descriptiva y preventiva adaptada a las demandas de salud mental vigentes.</p>
+      <p class="alert-text">💡 <strong>Regálese un momento de tranquilidad:</strong> Tome este espacio como un compromiso con su bienestar. Siéntese cómodamente, realice un par de respiraciones pausadas y concéntrese plenamente en cada enunciado. Evite analizar en exceso las respuestas; el primer impulso suele reflejar con mayor precisión su estado real.</p>
+    </div>
+
+    <h1>Muestra Clínica: Cuestionario Psicológico 3</h1>
+    <p class="subtitle">Complete los campos obligatorios del paciente.</p>
+    
+    <div class="datos-paciente">
+      <div class="form-group">
+        <label for="nombre">Nombre Completo del Evaluado</label>
+        <input type="text" id="nombre" placeholder="Ej. Ana Laura Gómez" required>
+      </div>
+      <div class="form-group">
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" placeholder="Ej. 34" required>
+      </div>
+    </div>
+
+    <form id="quizForm">
+      <div id="preguntasContenedor"></div>
+      <div class="action-bar">
+        <button type="button" class="btn-primary" id="btnCalcular" onclick="procesarResultados()">Obtener Diagnóstico Semáforo</button>
+      </div>
+    </form>
+
+    <div class="results-panel" id="panelResultados">
+      <h3>Análisis Clínico Resultante</h3>
+      <p id="textoResultado"></p>
+      <button type="button" class="btn-secondary" id="btnPdf" onclick="exportarReporteCompleto()">📥 Descargar Informe Clínico Avanzado (PDF)</button>
+    </div>
+  </div>
+  <script src="test-psico3.js"></script>
+</body>
+</html>

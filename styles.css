@@ -1,0 +1,186 @@
+/* VARIABLES GLOBALES
+   Colores y fuentes usados en toda la página */
+:root {
+  --verde-oscuro:   #0d4f3c;               /* Verde muy oscuro para fondos */
+  --verde-medio:    #1a7a5e;               /* Verde medio para gradientes */
+  --verde-claro:    #2eb88a;               /* Verde brillante para acentos */
+  --verde-menta:    #7fe5c4;               /* Verde menta para textos destacados */
+  --azul-oscuro:    #0a2640;               /* Azul muy oscuro para fondos */
+  --azul-medio:     #1a5276;               /* Azul medio para botones */
+  --azul-claro:     #2e86c1;               /* Azul claro para acentos */
+  --azul-cielo:     #85c1e9;               /* Azul cielo para textos en cursiva */
+  --blanco:         #f0faf6;               /* Blanco con toque verdoso */
+  --texto-claro:    rgba(255,255,255,0.92);/* Texto blanco casi opaco */
+  --texto-suave:    rgba(255,255,255,0.60);/* Texto blanco semitransparente */
+  --font-display:   'Playfair Display', Georgia, serif; /* Fuente elegante para títulos */
+  --font-body:      'DM Sans', sans-serif; /* Fuente moderna para textos */
+}
+
+/* RESET GENERAL DEL NAVEGADOR */
+*, *::before, *::after {
+  margin: 0;                
+  padding: 0;               
+  box-sizing: border-box;   
+}
+
+/* BASE DE LA PÁGINA: CORREGIDO PARA PERMITIR EL SCROLL VERTICAL */
+html {
+  height: 100%;
+  scroll-behavior: smooth; /* Permite una navegación fluida al mover la pantalla */
+}
+
+body {
+  min-height: 100%;
+  overflow-x: hidden;      /* Evita distorsiones horizontales molestas */
+  background-color: var(--azul-oscuro);
+}
+
+/* CONTROL DE DISPLAY EXCLUSIVO DE LA PORTADA PRINCIPAL */
+.home-page {
+  height: auto;
+  overflow-y: auto !important;
+}
+
+/* IMAGEN DE FONDO GLOBAL */
+.bg-image {
+  position: fixed;              /* Permite que la imagen se mantenga en su sitio fija */
+  inset: 0;                     
+  background-size: cover;       
+  background-position: center;  
+  background-repeat: no-repeat; 
+  z-index: 0;                   
+}
+
+/* CAPA DE OVERLAY: GRADIENTE DINÁMICO REUTILIZABLE */
+.bg-overlay {
+  position: fixed;   
+  inset: 0;          
+  z-index: 1;        /* Se asienta sobre la imagen pero debajo de los textos */
+  background: linear-gradient(
+    135deg, 
+    rgba(10, 38, 64, 0.88) 0%, 
+    rgba(13, 79, 60, 0.82) 50%, 
+    rgba(10, 38, 64, 0.90) 100%
+  );
+}
+
+/* TEXTURA DE DECORACIÓN */
+.noise {
+  position: fixed;       
+  inset: 0;              
+  z-index: 2;            
+  opacity: 0.04;         
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;  
+}
+
+/* SECCIÓN HERO / PORTADA */
+.hero {
+  position: relative;       
+  z-index: 10;              
+  display: flex;            
+  flex-direction: column;   
+  align-items: center;      
+  justify-content: center;  
+  min-height: 100vh;        
+  padding: 2rem 1.5rem;     
+  text-align: center;       
+  gap: 1.2rem;              
+  animation: fadeUp 1.2s ease both; 
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CLASES DE TIPOGRAFÍA Y DECORATIVOS */
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 14vw, 10rem);
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 60px rgba(46, 184, 138, 0.4), 0 4px 30px rgba(0,0,0,0.5);
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.title-line {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--verde-claro), var(--azul-claro));
+  border-radius: 10px;
+  animation: fadeUp 1s 0.3s ease both;
+}
+
+.career-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-style: italic;
+  color: var(--azul-cielo);
+  animation: fadeUp 1s 0.4s ease both;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-weight: 300;
+  color: var(--texto-suave);
+  max-width: 480px;
+  line-height: 1.7;
+  animation: fadeUp 1s 0.5s ease both;
+}
+
+.description strong { color: var(--verde-menta); font-weight: 500; }
+
+/* COMPONENTES DE BOTONES */
+.btn-group {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 1s 0.6s ease both;
+}
+
+.btn {
+  display: flex; align-items: center; gap: 0.6rem; padding: 1rem 2rem; border-radius: 12px;
+  text-decoration: none; font-family: var(--font-body); font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.03em; transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  position: relative; overflow: hidden;
+}
+
+.btn::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+  background: rgba(255,255,255,0.08);
+}
+.btn:hover::before { opacity: 1; }
+
+.btn-psico {
+  background: linear-gradient(135deg, var(--azul-medio), var(--azul-claro)); color: var(--blanco);
+  box-shadow: 0 8px 30px rgba(46, 134, 193, 0.35); border: 1px solid rgba(133, 193, 233, 0.2);
+}
+.btn-psico:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 40px rgba(46, 134, 193, 0.5); }
+
+.btn-peda {
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio)); color: var(--blanco);
+  box-shadow: 0 8px 30px rgba(26, 122, 94, 0.35); border: 1px solid rgba(127, 229, 196, 0.2);
+}
+.btn-peda:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 40px rgba(26, 122, 94, 0.5); }
+
+.btn-icon  { font-size: 1.2rem; }
+.btn-label { font-size: 1rem; }
+.btn-arrow { font-size: 1.1rem; transition: transform 0.2s; }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* CONTENEDOR DE ADVERTENCIA CLINICA */
+.notice {
+  font-family: var(--font-body); font-size: 0.78rem; font-weight: 300; color: var(--texto-suave);
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  padding: 0.8rem 1.4rem; max-width: 420px; line-height: 1.7; animation: fadeUp 1s 0.7s ease both;
+}
+
+.notice-icon { margin-right: 0.3rem; }
+
+/* REGLAS PARA PÁGINAS DEL PANEL INTERNO */
+.inner-page {
+  min-height: 100vh;
+  overflow-y: auto !important; /* Libera el scroll en todas las páginas internas */
+}

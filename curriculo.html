@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>A2G</title>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  
+ 
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* --- CONFIGURACIÓN GENERAL DEL FONDO OSCURO DE LA APP --- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a; /* Fondo oscuro profundo idéntico a tus otras secciones */
+      color: #f8fafc;
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* --- CORRECCIÓN: TARJETA OSCURA CON LA ORILLA EN COLOR NARANJA --- */
+    .card {
+      background-color: #1e293b; /* Cuerpo oscuro de la tarjeta como en tus referencias */
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      position: relative;
+      color: #ffffff;
+      border-left: 6px solid #f19711; /* EL NARANJA SOLO EN LA ORILLA IZQUIERDA */
+      border-top: none; /* Eliminamos acentos superiores incorrectos */
+    }
+    
+    /* --- CABECERA Y SECCIÓN INFORMATIVA --- */
+    .cabecera-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .title-area h2 {
+      font-size: 1.75rem;
+      margin: 0;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .title-area small {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .info-body p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin: 14px 0;
+    }
+
+    .info-body strong {
+      color: #ffffff; /* Destaca los textos técnicos */
+    }
+
+    .badge-pdf-info {
+      display: inline-block;
+      background: rgba(241, 151, 17, 0.15); /* Fondo naranja sutil translúcido */
+      color: #f19711; /* Texto naranja vibrante */
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin: 15px 0 25px 0;
+      border: 1px solid rgba(241, 151, 17, 0.3);
+    }
+
+    /* --- FORMULARIO CONFIGURADOR (PANTALLA 2) --- */
+    #seccionConfiguracion {
+      display: none; /* Controlado dinámicamente por JS */
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a; /* Fondo de inputs oscuro e integrado */
+      color: #ffffff;
+      box-sizing: border-box;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #f19711; /* Destaque naranja al seleccionar */
+    }
+
+    input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    option {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* --- BOTONES DE ACCIÓN GRISES CON HOVER INTEGRADO --- */
+    .btn-action {
+      background-color: #0f172a; /* Botón oscuro integrado */
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .btn-action:hover {
+      background-color: #1e293b;
+      border-color: #f19711; /* Brillo naranja en los bordes al pasar el mouse */
+    }
+
+    .btn-action span.arrow {
+      font-size: 1.25rem;
+      color: #f19711; /* Flecha en color de acento */
+    }
+
+    .btn-volver {
+      width: auto;
+      background-color: #0f172a;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-volver:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    /* BOTÓN DE CONFIGURACIÓN CON EL NARANJA INSTITUCIONAL */
+    .btn-config-submit {
+      background-color: #f19711;
+      color: #ffffff;
+      border: none;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    .btn-config-submit:hover {
+      background-color: #d67d00;
+    }
+
+    /* BOTÓN VERDE DE PDF DE ALTA VISIBILIDAD */
+    .btn-pdf {
+      background-color: #10b981;
+      border: none;
+      justify-content: center;
+      margin-top: 25px;
+    }
+    .btn-pdf:hover { background-color: #059669; }
+
+    /* --- PANEL DE RESULTADOS INTEGRADOR --- */
+    #panelResultados {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+    }
+
+    .resultado-item {
+      background: #0f172a; /* Fondo interno ultra oscuro para las respuestas */
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .resultado-titulo {
+      font-weight: bold;
+      color: #f19711; /* Resalta el título en el color institucional naranja */
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      border-left: 4px solid #f19711;
+      padding-left: 10px;
+    }
+
+    .resultado-descripcion {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      text-align: justify;
+    }
+  </style>
+
+  <script>
+    (function(g,f){"object"===typeof exports&&"undefined"!==typeof module?module.exports=f(require("html2canvas"),require("jspdf")):"function"===typeof define&&define.amd?define(["html2canvas","jspdf"],f):(g=g||self,g.html2pdf=f(g.html2canvas,g.jsPDF))})(this,function(g,f){const worker=function(){this.from=function(e){this.element=e;return this};this.set=function(e){this.opt=e;return this};this.save=function(){const e=this.opt||{};const html=this.element;const w=html.offsetWidth,h=html.offsetHeight;const canvas=document.createElement("canvas");canvas.width=w*2;canvas.height=h*2;canvas.style.width=w+"px";canvas.style.height=h+"px";const ctx=canvas.getContext("2d");ctx.scale(2,2);
+    const win=window.open("","","width=1,height=1");win.document.write(html.innerHTML);win.document.close();
+    const pdf=new f(e.jsPDF||{orientation:"portrait",unit:"mm",format:"letter"});
+    pdf.html(html,{callback:function(p){p.save(e.filename||"documento_A2G.pdf")},x:e.margin||10,y:e.margin||10,width:180,windowWidth:800});win.close()};return this};return function(){return new worker()}});
+  </script>
+</head>
+<body>
+
+  <div class="card">
+    
+    <div id="seccionInformacion" class="info-body">
+      <div class="cabecera-info">
+        <div class="title-area">
+          <h2>📚 Diseñador de Currículum Académico</h2>
+          <small>(Planes de Asignatura)</small>
+        </div>
+        <button type="button" class="btn-volver" onclick="window.location.href='pedagogia.html'">← Volver</button>
+      </div>
+      
+      <p><strong>Población Objetivo:</strong> Coordinadores académicos, profesores y desarrolladores curriculares.</p>
+      <p><strong>Campos Evaluados:</strong> Mapa curricular por asignatura, dosificación de unidades temáticas y objetivos específicos de aprendizaje.</p>
+      <p><strong>Criterios Técnicos:</strong> Generador interactivo estructurado para delimitar temarios, bibliografías obligatorias y criterios de acreditación por materia.</p>
+      <p><strong>Soporte de Sistema:</strong> Interfaz con campos interactivos editables en tiempo real con opción multisección.</p>
+      
+      <div class="badge-pdf-info">Formulario Dinámico - Descarga Formato PDF</div>
+      
+      <button type="button" class="btn-action" onclick="irAlConfigurador()">
+        <span>Diseñar Currículum Académico</span> <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div id="seccionConfiguracion">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #334155; padding-bottom: 15px;">
+        <h3 style="margin: 0; color: #ffffff; font-size: 1.3rem;">Ficha de Estructuración y Configuración</h3>
+        <button type="button" class="btn-volver" onclick="irAInformacion()">← Volver</button>
+      </div>
+
+      <form id="curriculo-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="coordinador">Nombre del Diseñador / Coordinador Académico:</label>
+          <input type="text" id="coordinador" placeholder="Ej. Dra. Clotilde Mendoza Valenzuela" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="carrera">Programa de Estudios / Licenciatura / Maestría:</label>
+          <input type="text" id="carrera" placeholder="Ej. Licenciatura en Innovación y Tecnología Educativa" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha-curriculo">Fecha Oficial de Mapeo Curricular:</label>
+          <input type="text" id="fecha-curriculo" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="dosificacion">1. Dosificación de Unidades Temáticas y Distribución de Tiempos:</label>
+          <select id="dosificacion">
+            <option value="EST">Estructura Lineal Concéntrica (Secuencial profunda por niveles de abstracción obligatorios)</option>
+            <option value="MOD">Estructura Modular Autónoma (Núcleos aplicados independientes con acreditación ágil)</option>
+            <option value="TRA">Estructura Transversal Integradora (Ejes de competencias interconectados multidisciplinarios)</option>
+            <option value="HIE">Estructura Jerárquica de Árbol (Modelado piramidal basado en requisitos técnicos inamovibles)</option>
+            <option value="INV">Estructura Invertida Basada en Casos (De la praxis real del campo al análisis abstracto posterior)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bibliografia">2. Acervo de Referencias Bibliográficas Obligatorias:</label>
+          <select id="bibliografia">
+            <option value="CIE">Bibliografía Científica Indizada (Artículos de indexación estricta Scopus, JCR y revistas arbitradas)</option>
+            <option value="CLA">Bibliografía Clásica y Canónica (Tratados históricos de la disciplina y manuales base institucionales)</option>
+            <option value="DIG">Acervo Tecnológico Digital (Repositorios multimedia abiertos, software técnico y documentación web)</option>
+            <option value="PAT">Acervo de Patentes y Casos Industriales (Manuales corporativos prácticos, regulaciones de mercado y normas)</option>
+            <option value="MIX">Documentación Mixta Internacional (Combinación equitativa de literatura científica bilingüe y guías técnicas)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="acreditacion">3. Criterios de Acreditación, Evaluación y Ponderaciones del Curso:</label>
+          <select id="acreditacion">
+            <option value="DES">Evaluación de Desempeño Práctico (Portafolio de proyectos reales defendidos ante sínodo de expertos)</option>
+            <option value="XAM">Evaluación Tradicional Sumativa (Exámenes departamentales estandarizados bajo reactivos complejos)</option>
+            <option value="MIX">Esquema Híbrido Integral (Ponderación balanceada entre pruebas escritas y proyectos en talleres)</option>
+            <option value="CON">Evaluación Continua Formativa (Medición del progreso procedural, actividades diarias y co-evaluaciones)</option>
+            <option value="COM">Acreditación por Competencia de Campo (Examen de suficiencia práctico de barrera técnica total)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-action btn-config-submit" onclick="generarPlanCurricular()">
+          <span>Generar Estructura Curricular</span> <span>⚙️</span>
+        </button>
+      </form>
+    </div>
+
+    <div id="panelResultados">
+      <h3 style="color: #f19711; margin-top: 0; margin-bottom: 20px; font-size: 1.4rem; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+        Resultados Obtenidos del Mapeo de la Asignatura
+      </h3>
+      
+      <div id="contenedorPropuestas"></div>
+      
+      <button type="button" class="btn-action btn-pdf" id="btnPdf" onclick="descargarCurriculoPDF()">
+        <span>Descargar Diseño Curricular Completo (PDF)</span> <span>📥</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const catalogoCurriculo = {
+      EST: [
+        { t: "Estructura Lineal: Dosificación Temática y Organización Secuencial del Cronograma Académico", d: "Configurar un cronograma lineal cerrado de dieciséis semanas semanas lectivas donde las unidades de aprendizaje se ordenan de manera estrictamente progresiva según el nivel de abstracción conceptual de la disciplina. Las primeras cuatro semanas se blindan metodológicamente para asentar los principios epistemológicos, axiomas teóricos y marcos contextuales indispensables de la materia, bloqueando la introducción de herramientas o aplicaciones prácticas complejas hasta que la población estudiantil valide de forma fehaciente el dominio cognoscitivo absoluto de las bases generales del programa institucional." },
+        { t: "Estructura Lineal: Distribución Horaria por Unidad de Aprendizaje Teórico-Práctico", d: "Establecer una proporción rígida del sesenta por ciento para la carga teórica expositiva dirigida por el docente y cuarenta por ciento reservado a la práctica controlada en talleres o laboratorios de experimentación guiada. El avance estructurado por el temario oficial exige la entrega secuencial y obligatoria de reportes escritos de análisis crítico al término de cada hito conceptual, asegurando con esto que las horas de trabajo independiente del alumno estén perfectamente sincronizadas con el ritmo de dictado presencial determinado por la planeación académica." },
+        { t: "Estructura Lineal: Delimitación de Prerrequisitos de Ingreso y Nexos Verticales", d: "Definir taxativamente las competencias instrumentales y los saberes previos de asignaturas antecedentes que resultan obligatorios para garantizar la correcta asimilación del presente módulo. El programa curricular mandata la aplicación de una prueba diagnóstica inicial con carácter de barrera conceptual; los estudiantes que muestren deficiencias en los saberes previos serán canalizados de forma paralela a asesorías académicas complementarias antes de liberar el avance temático del primer parcial." },
+        { t: "Estructura Lineal: Unidades Temáticas Concéntricas y Nodos de Maduración Cognitiva", d: "Diseñar los bloques programáticos de la asignatura bajo un modelo de espiral conceptual recurrente. Los temas medulares e históricos de la disciplina no se agotan en una sola sesión, sino que se retoman estratégicamente en las unidades avanzadas añadiendo capas incrementales de dificultad operativa y de abstracción lógica, lo que fuerza la consolidación a largo plazo del conocimiento y evita la fragmentación comúnizada de temarios inconexos." },
+        { t: "Estructura Lineal: Fijación de Metas de Retención en Evaluaciones Parciales Bloqueadas", d: "Fraccionar el mapa total de contenidos de la materia en tres cortes parciales obligatorios e inamovibles. Cada corte evalúa de manera sumativa el bloque de unidades temáticas antecedente; si el sistema detecta un nivel de retención menor al setenta por ciento en el hito evaluado, el diseño del currículo estipula la activación de talleres remediales obligatorios los fines de semana, garantizando la homogeneidad del aprendizaje del grupo." },
+        { t: "Estructura Lineal: Mapeo de la Ruta de Transición hacia Asignaturas Consecuentes", d: "Establecer de manera explícita en la planeación didáctica el nexo operativo directo con las materias del ciclo escolar subsecuente. Los entregables finales y productos de investigación generados en esta asignatura se configuran deliberadamente como los insumos documentales y de software que el estudiante empleará obligatoriamente al inicio del siguiente semestre para resolver las problemáticas de los laboratorios avanzados." }
+      ],
+      MOD: [
+        { t: "Estructura Modular: Diseño por Módulos Temáticos de Execution Autónoma Independiente", d: "Fragmentar la totalidad de la asignatura en núcleos temáticos de cuatro semanas de duración que operan como entornos autocontenidos con validez de certificación propia. Este diseño otorga una alta flexibilidad a las trayectorias académicas institucionales, posibilitando que la población estudiantil asimile los bloques conceptuales en órdenes variables u horarios flexibles sin que la ausencia de un hito temático previo bloquee el procesamiento cognitivo de la unidad en curso." },
+        { t: "Estructura Modular: Talleres Integradores de Aplicación Inmediata al Cierre de Módulo", d: "Clausurar cada bloque modular mediante la ejecución obligatoria de un taller práctico inmersivo enfocado en la resolución de desafíos reales extraídos del sector industrial o del entorno social contemporáneo. Se anula por completo la tradicional evaluación memorística por reactivos simples, sustituyéndola por el desarrollo de prototipos o software funcional que debe ser defendido y evaluado mediante rúbricas institucionales analíticas." },
+        { t: "Estructura Modular: Estructura Curricular Flexible y Flujos de Acreditación Alternos", d: "Habilitar mecanismos institucionales de convalidación o suficiencia por cada módulo independiente integrado en el plan de estudios. Si el alumno demuestra un dominio procedimental previo de la temática del módulo mediante pruebas de competencia laboral, se le exime del cursado presencial de ese bloque específico, permitiéndole acelerar su tránsito escolar o profundizar en actividades de investigación guiada." },
+        { t: "Estructura Modular: Dosificación por Créditos Específicos de Competencia Terminal", d: "Asignar un valor cuantitativo de créditos académicos estricto a cada bloque modular autónomo según las horas de trabajo presencial e independiente invertidas. La suma acumulativa de estas micro-certificaciones independientes consolida la acreditación definitiva de la materia, lo que permite al estudiante pausar y reanudar su trayecto escolar según sus necesidades sin pérdida de historial académico." },
+        { t: "Estructura Modular: Diseño de Casos Prácticos Modulares Autocontenidos de Alta Fidelidad", d: "Proveer en cada sección de estudio un set completo de lecturas, simulaciones, variables financieras y problemáticas técnicas cerradas orientadas al área temática del módulo. El estudiante agota exhaustivamente el campo del conocimiento delimitado dentro de esa unidad sin requerir conceptos complementarios externos o búsquedas secundarias fuera del repositorio del módulo." },
+        { t: "Estructura Modular: Estrategia de Retroalimentación Ágil e Independiente por Bloque Temático", d: "Establecer ciclos cerrados de evaluación formativa al término de cada módulo operativo del programa. El docente a cargo asienta un veredicto formal de suficiencia técnica y entrega un plan de mejora individualizado de forma inmediata, evitando el rezago de comentarios de desempeño y permitiendo al alumno iniciar el siguiente módulo libre de deudas cognitivas." }
+      ],
+      TRA: [
+        { t: "Estructura Transversal: Inserción Sistémica de Competencias Blandas Profesionales", d: "Articular el currículo integrando transversalmente competencias clave como el pensamiento crítico, la ética profesional, la sustentabilidad y la comunicación científica a lo largo de todas las unidades. El diseño instruccional obliga a que cada actividad evaluable demande simultáneamente la resolución técnica del área y el cumplimiento estricto de criterios de redacción institucional y dilemas éticos." },
+        { t: "Estructura Transversal: Proyectos Interdisciplinarios Conectados con Asignaturas del Semestre", d: "Coordinar con las diferentes academias docentes del ciclo escolar el desarrollo de un único macroproyecto integrador semestral. La asignatura aporta la fundamentación conceptual de su área específica, pero el producto final es evaluado colectivamente en un panel donde convergen y se promedian las rúbricas de evaluación de tres materias distintas del mapa curricular." },
+        { t: "Estructura Transversal: Criterios de Evaluación Cohesivos para Habilidades de Liderazgo Colectivo", d: "Integrar matrices de valoración transversales para medir el desempeño colaborativo en entornos de alta demanda y resolución de crisis. Los indicadores evalúan la resolución asertiva de conflictos dentro de las células de trabajo, el uso de metodologías ágiles de gestión y la distribución óptima de tareas, convirtiendo la interacción social en un entregable formal." },
+        { t: "Estructura Transversal: Dosificación Curricular Basada en Problemas Sociales y Globales Vivos", d: "Estructurar las temáticas generales del curso alineándolas directamente con los Objetivos de Desarrollo Sostenible (ODS) de la ONU o con problemáticas críticas detectadas en la comunidad inmediata. El contenido científico de la materia sirve de herramienta metodológica para proponer soluciones viables a problemáticas sistémicas reales de la población." },
+        { t: "Estructura Transversal: Mapeo de Competencias Investigativas y Gestión del Conocimiento", d: "Incorporar actividades transversales mandatorias de búsqueda sistemática y curaduría de información en bases científicas arbitradas. Los estudiantes desarrollan a lo largo de todo el ciclo escolar la habilidad altamente transferible de investigar con rigor académico, independientemente de la naturaleza temática particular de la unidad del curso." },
+        { t: "Estructura Transversal: Evaluación de la Transferencia de Aprendizaje a Entornos No Convencionales", d: "Diseñar pruebas o retos prácticos que obliguen al estudiante a aplicar los axiomas teóricos de la asignatura en contextos profesionales o culturales totalmente diferentes a los analizados rutinariamente en el aula de clase, validando la adaptabilidad del pensamiento, la resiliencia conceptual y la profundidad real del diseño instruccional." }
+      ],
+      HIE: [
+        { t: "Estructura Jerárquica: Mapeo de Requisitos Críticos de Bloqueo Inmediato", d: "Diseñar el mapa de asignaturas bajo una lógica de precedencia técnica inamovible donde las competencias de la Unidad A operan como llaves de acceso lógicas para la Unidad B. El sistema curricular impide la inscripción o el abordaje de temáticas avanzadas si el alumno no ha certificado el cien por ciento de las habilidades instrumentales del nivel base." },
+        { t: "Estructura Jerárquica: Organización Piramidal de Contenidos por Complejidad Taxonómica", d: "Estructurar las unidades temáticas alineándolas fielmente con los niveles de la Taxonomía de Bloom. Se inicia el periodo escolar con actividades exclusivas de memorización y comprensión, escalando piramidalmente hacia el análisis, evaluación y co-creación en las últimas semanas del curso de forma controlada y supervisada." },
+        { t: "Estructura Jerárquica: Pruebas de Filtro Técnico de Mitigación de Rezago Académico", d: "Establecer exámenes de suficiencia técnica al término de cada escalón jerárquico del temario. Estas pruebas operan de forma estandarizada y automática; el alumno que no alcance la nota mínima requerida es retenido en el nivel actual para recibir nivelación personalizada, evitando que arrastre vacíos cognitivos hacia temas complejos." },
+        { t: "Estructura Jerárquica: Rigidez Procedural en Protocolos de Laboratorio e Ingeniería", d: "Definir guías de práctica con pasos jerárquicos inalterables que emulan las normas oficiales de seguridad industrial. El estudiante aprende a seguir directrices metodológicas con precisión milimétrica, castigando en la ponderación cualquier alteración de la secuencia de pasos determinada por el currículo." },
+        { t: "Estructura Jerárquica: Validación del Marco Conceptual mediante Ensayos de Nivel Superior", d: "Exigir la redacción de marcos teóricos densos y estructurados antes de permitir el acceso físico a la maquinaria o plataformas de desarrollo. El estudiante debe demostrar que comprende las leyes físicas o lógicas del fenómeno antes de interactuar experimentalmente con él." },
+        { t: "Estructura Jerárquica: Auditoría Académica de Cumplimiento de Secuencias Didácticas", d: "Implementar un protocolo semestral de revisión de portafolios donde la coordinación académica verifica que el docente a cargo no haya saltado ningún eslabón de la cadena jerárquica de contenidos, garantizando el respeto absoluto al diseño curricular original." }
+      ],
+      INV: [
+        { t: "Estructura Invertida: Inmersión Práctica Inicial mediante el Método de Casos Vivos", d: "Iniciar las unidades temáticas enfrentando directamente a los estudiantes con una problemática real sin previa introducción teórica. El choque con la complejidad del entorno real despierta la necesidad cognitiva del alumno por descubrir los principios científicos que explican y solucionan el fenómeno presentado." },
+        { t: "Estructura Invertida: Aula Invertida con Consumo Multimedia de Contenidos Previos", d: "Asignar el estudio de las conferencias teóricas, lecturas fundamentales y videos explicativos para el tiempo de trabajo independiente en casa. Las horas presenciales en el aula se transforman exclusivamente en espacios de debate de alta exigencia, resolución de dudas y mentoría práctica grupal." },
+        { t: "Estructura Invertida: Deconstrucción Analítica de Productos Existentes en el Mercado", d: "Utilizar metodologías de ingeniería inversa en los talleres. El curso arranca entregando al alumno un producto terminado o un caso de estudio de éxito para que proceda a desarmarlo o desglosarlo analíticamente, identificando por sí mismo las leyes conceptuales subyacentes." },
+        { t: "Estructura Invertida: Evaluaciones Basadas en la Argumentación de Soluciones Propias", d: "Sustituir los exámenes de opción múltiple por defensas orales donde el alumno justifica técnicamente la estrategia adoptada para resolver el caso inicial. La calificación mide la solidez argumentativa, el uso de terminología técnica y la coherencia lógica de su propuesta." },
+        { t: "Estructura Invertida: Sistematización de la Praxis hacia la Construcción Teórica", d: "Guiar al grupo para que, partiendo de los datos empíricos recolectados en las dinámicas prácticas iniciales, construya colectivamente las definiciones, modelos y fórmulas matemáticas que rigen el fenómeno, logrando un aprendizaje significativo profundo." },
+        { t: "Estructura Invertida: Dinámicas de Simulación en Entornos de Estrés Profesional Controlado", d: "Diseñar escenarios lúdicos o juegos de rol donde las variables del problema cambian en tiempo real a la mitad de la sesión. Mide y califica la capacidad de adaptación, la toma de decisiones informada y la estabilidad emocional de la población objetivo bajo demanda." }
+      ],
+      CIE: [
+        { t: "Referencias Científicas: Acervo de Frontera de Revistas Indizadas y Arbitradas", d: "Establecer como requisito obligatorio e inamovible en el currículo que el setenta por ciento de las referencias documentales del temario provengan de artículos científicos publicados en los últimos cinco años en bases de datos de alta exigencia (Scopus o JCR). Se prohíbe el uso de blogs de divulgación genérica, entradas de Wikipedia o manuales comerciales no validados científicamente." },
+        { t: "Referencias Científicas: Metodología de Análisis de Literatura mediante Clubes de Lectura", d: "Integrar formalmente en el plan de estudios sesiones periódicas obligatorias de deconstrucción de papers científicos de alto impacto. Los estudiantes deben desglosar analíticamente la metodología estadística empleada por los autores, la representatividad real de la muestra utilizada y las limitaciones técnicas expresadas." },
+        { t: "Referencias Científicas: Fijación de Criterios APA o Vancouver de Alta Exigencia", d: "Institucionalizar que cualquier reporte de lectura, avance de proyecto o ensayo entregado por la población estudiantil observe de manera estricta y perfecta las pautas de citación internacionales. La omisión, plagio o uso incorrecto de referencias bibliográficas penaliza automáticamente la totalidad del entregable académico." },
+        { t: "Referencias Científicas: Vinculación Directa con las Líneas de Cuerpos de Investigación", d: "Estructurar los contenidos avanzados de las materias incorporando los hallazgos empíricos y desarrollos tecnológicos recientes generados por los investigadores de la institución, permitiendo que la asignatura opere en la frontera del conocimiento científico e impulse las vocaciones científicas de los alumnos." },
+        { t: "Referencias Científicas: Búsqueda Avanzada mediante Operadores Booleanos en Clase", d: "Capacitar formalmente dentro del diseño instruccional en el uso experto de plataformas digitales como ScienceDirect, Scopus o PubMed. Los alumnos formulan ecuaciones de búsqueda complejas para construir marcos teóricos robustos que sustenten con evidencia científica sus propuestas de taller." },
+        { t: "Referencias Científicas: Traducción Conceptual de Literatura Científica en Idioma Extranjero", d: "Incluir de manera deliberada y planificada en la bibliografía básica lecturas de alto impacto redactadas en idioma inglés. Esto promueve el desarrollo de competencias de lectura técnica bilingüe especializadas, indispensables para el desempeño y la inserción exitosa de los egresados en entornos globales." }
+      ],
+      CLA: [
+        { t: "Referencias Clásicas: Blindaje de Fundamentos a través de Textos Canónicos", d: "Estructurar el soporte bibliográfico seleccionando los manuales teóricos históricos, tratados fundamentales y libros de texto consolidados que constituyen la espina dorsal conceptual de la disciplina. Estos materiales garantizan la estabilidad conceptual requerida para la apropiación de los axiomas universales." },
+        { t: "Referencias Clásicas: Guías de Estudio Estructuradas para Textos de Alta Densidad", d: "Acompañar las lecturas obligatorias de los textos canónicos con organizadores gráficos, mapas conceptuales y guías de lectura analítica previamente codificados por la academia docente. Esto mitiga eficazmente la carga cognitiva de la terminología clásica y asegura una asimilación uniforme de los temas." },
+        { t: "Referencias Clásicas: Exámenes de Retención de Conceptos Fundacionales Básicos", d: "Diseñar cuestionarios estandarizados de control de lectura enfocados con precisión en la verificación de definiciones, teoremas, leyes o modelos históricos universales. Asegura que el capital de conocimiento acumulado históricamente por la institución sea asimilado de forma fidedigna por el alumno." },
+        { t: "Referencias Clásicas: Análisis Epistemológico de la Evolución de los Modelos Teóricos", d: "Incorporar actividades curriculares donde el estudiante rastree el origen histórico de las teorías vigentes y su transformación a lo largo del tiempo. Forja una perspectiva macro, pensamiento crítico de alto nivel y una comprensión profunda sobre las limitaciones de los paradigmas actuales." },
+        { t: "Referencias Clásicas: Talleres de Resolución de Problemas de Manuales de Excelencia", d: "Utilizar las bases de problemas, casos y reactivos de los libros de texto más consolidados a nivel internacional como el estándar mínimo de exigencia práctica en el aula, homologando de manera directa el nivel académico de la institución con parámetros internacionales de excelencia educativa." },
+        { t: "Referencias Clásicas: Glosario Institucional Homologado de Terminología Disciplinar", d: "Integrar al plan de asignatura un glosario de términos rígido que define unívocamente las palabras técnicas clave del curso. Esto unifica el lenguaje científico dentro de las aulas, evitando contradicciones e interpretaciones ambiguas entre los diferentes docentes que dictan la cátedra." }
+      ],
+      DIG: [
+        { t: "Referencias Digitales: Repositorios Dinámicos Abiertos y Curaduría Multimedia", d: "Configurar el soporte bibliográfico a través de una biblioteca en la nube compuesta por videotutoriales seleccionados, simuladores interactivos web de acceso abierto y repositorios de código. Permite una interacción flexible con el conocimiento, libre de barreras económicas de acceso a los materiales." },
+        { t: "Referencias Digitales: Integración de Entornos Virtuales de Aprendizaje y Software Técnico", d: "Obligar dentro del mapa de contenidos la ejecución de prácticas dentro de laboratorios virtuales o plataformas específicas de simulación por computadora. Los estudiantes experimentan escenarios de alta complejidad o riesgo de manera segura, interactiva y con retroalimentación algorítmica inmediata." },
+        { t: "Referencias Digitales: Licenciamiento de Bases de Datos Especializadas Corporativas", d: "Vincular el plan de asignatura con el uso intensivo de plataformas digitales de datos utilizadas en el sector laboral real. Capacita a los estudiantes en la explotación, minería e interpretación de indicadores del mercado de vanguardia, otorgándoles un perfil de egreso altamente competitivo." },
+        { t: "Referencias Digitales: Uso de Herramientas de Inteligencia Artificial para la Optimización", d: "Incluir lineamientos institucionales claros para el uso ético, avanzado y crítico de asistentes de inteligencia artificial, frameworks de automatización y herramientas de generación de código, preparando de forma realista al alumno frente a las demandas tecnológicas actuales de las empresas." },
+        { t: "Referencias Digitales: Estrategia de Portafolio de Evidencias en Sitios Web Profesionales", d: "Sustituir los reportes físicos o libretas tradicionales por la construcción individual de un sitio web o repositorio digital donde el alumno expone públicamente el avance de sus proyectos académicos. Esto ejercita activamente su marca profesional digital y sus habilidades de comunicación web." },
+        { t: "Referencias Digitales: Actualización Automatizada de Enlaces mediante Rutinas de Curaduría", d: "Establecer una rutina obligatoria semestral de auditoría digital al programa por parte de la academia docente, reemplazando recursos multimedia caídos u obsoletos por los más recientes lanzamientos, tutoriales interactivos y tendencias del sector tecnológico global." }
+      ],
+      PAT: [
+        { t: "Referencias de Patentes: Análisis de Documentos de Propiedad Intelectual Global", d: "Establecer como lecturas de análisis obligatorio el desglose de patentes vigentes registradas ante organismos internacionales (WIPO, USPTO). Los estudiantes aprenden a leer descripciones técnicas legales de innovaciones, comprendiendo el estado del arte real y los mecanismos de protección tecnológica de la industria." },
+        { t: "Referencias de Patentes: Desglose de Normas Oficiales y Regulaciones de Calidad Vigentes", d: "Integrar al acervo bibliográfico los textos completos de las leyes, normas oficiales (NOM, ISO) y regulaciones sanitarias o de seguridad que rigen al sector profesional. Garantiza que cualquier proyecto o prototipo desarrollado en las aulas cumpla de origen con el marco legal aplicable." },
+        { t: "Referencias de Patentes: Estudio de Fichas Técnicas de Materiales y Maquinaria Industrial", d: "Sustituir lecturas genéricas por el análisis profundo de catálogos y manuales de operación de equipos comerciales de gran escala. El alumno se familiariza con las variables de rendimiento, tolerancias técnicas y especificaciones reales del entorno laboral contemporáneo." },
+        { t: "Referencias de Patentes: Casos de Litigio Tecnológico por Infracción de Propiedad", d: "Incorporar el estudio de casos históricos de demandas internacionales por plagio de tecnología o secretos industriales. Desarrolla una sólida conciencia de la ética corporativa, el valor de la originalidad y la complejidad legal del ejercicio profesional." },
+        { t: "Referencias de Patentes: Diseño de Solicitudes Simuladas de Registro de Marca o Invención", d: "Configurar como entregable del curso el llenado formal de formularios de registro de patente basados en el prototipo desarrollado en clase. Obliga al estudiante a redactar reivindicaciones técnicas precisas y a delimitar con exactitud su aporte innovador." },
+        { t: "Referencias de Patentes: Consultas en Repositorios Tecnológicos de Acceso Público", d: "Instruir formalmente en el uso de buscadores avanzados de patentes (Google Patents, Espacenet). Los alumnos realizan mapeos tecnológicos previos al diseño de sus proyectos para evitar duplicar soluciones existentes en el mercado global." }
+      ],
+      MIX: [
+        { t: "Referencias Mixtas: Balance Integrado de Literatura Científica y Manuales Prácticos", d: "Estructurar un acervo documental híbrido donde cada unidad temática incluye obligatoriamente un cincuenta por ciento de artículos indexados de investigación de frontera y un cincuenta por ciento de manuales técnicos operativos de la industria, logrando un balance perfecto entre la ciencia teórica y la praxis." },
+        { t: "Referencias Mixtas: Antologías Bilingües Adaptadas al Ritmo del Periodo Escolar", d: "Compilar lecturas fundamentales combinando textos en español para las bases introductorias y artículos en inglés para los estudios de caso avanzados de cierre. Desarrolla paulatinamente la autoconfianza y la capacidad de asimilación de literatura técnica globalizada." },
+        { t: "Referencias Mixtas: Contraste Crítico entre Modelos Académicos y Aplicaciones de Campo", d: "Diseñar actividades donde el estudiante compara los resultados de un paper de investigación con las guías operativas de una empresa real. Promueve el pensamiento crítico al identificar las discrepancias comunes entre la teoría del aula y la práctica de las organizaciones." },
+        { t: "Referencias Mixtas: Actualización Semestral mediante Comités Editoriales Docentes", d: "Conformar un sínodo de profesores encargado de renovar anualmente la antología mixta del curso, asegurando que las lecturas mantengan un balance óptimo frente a los nuevos descubrimientos científicos y los cambios en las tecnologías de las empresas." },
+        { t: "Referencias Mixtas: Guías Multimedia Complementarias para la Lectura de Papers Densos", d: "Acompañar los artículos científicos de alta complejidad matemática con podcasts explicativos o videorreseñas breves creadas por la academia docente. Facilita la comprensión de la literatura de frontera y reduce los índices de deserción por frustración cognitiva." },
+        { t: "Referencias Mixtas: Evaluaciones de Comprensión Bibliográfica Cruzada Estandarizada", d: "Implementar exámenes parciales que exigen relacionar los conceptos de los libros de texto clásicos con los hallazgos de los artículos científicos de vanguardia analizados en clase, consolidando una estructura mental interconectada y robusta en el alumno." }
+      ],
+      DES: [
+        { t: "Evaluación por Desempeño: Rúbricas Analíticas Basadas en Evidencias Concretas", d: "Configurar un sistema de evaluación donde el cien por ciento de la calificación final de la materia dependa directamente de la entrega formal, exposición pública y defensa técnica de un portafolio de evidencias de proyectos prácticos reales. Se descartan de forma tajante las pruebas memorísticas de opción múltiple, forzando la evaluación procedural directa." },
+        { t: "Evaluación por Desempeño: Paneles de Co-Evaluación con Sínodos de Expertos Externos", d: "La entrega del proyecto final del curso exige la presentación del prototipo ante un jurado colegiado compuesto por docentes de la academia y especialistas del sector profesional externo. El alumno debe argumentar científicamente todas sus decisiones de diseño bajo un esquema de réplica riguroso." },
+        { t: "Evaluación por Desempeño: Ponderación de la Evolución Procedural e Incremental", d: "Diseñar instrumentos evaluativos que recompensen justamente el proceso de desarrollo. Las rúbricas otorgan puntaje al nivel de respuesta del estudiante ante la retroalimentación del docente en las revisiones semanales previas, castigando el abandono y premiando la mejora continua del producto." },
+        { t: "Evaluación por Desempeño: Exigencia de Criterios Profesionales de Control de Calidad", d: "Evaluar los entregables bajo normativas institucionales o certificaciones industriales vigentes del sector laboral real. Un proyecto solo se considera aprobado si cumple con los estándares mínimos de operación, viabilidad financiera de costos y presentación estética demandados en el mercado profesional." },
+        { t: "Evaluación por Desempeño: Matrices de Autoevaluación Regulada y Contratos de Calificación", d: "Implementar cuestionarios de control donde el estudiante evalúa de manera autocrítica su propio desempeño técnico frente a modelos de excelencia provistos al inicio del bloque, promoviendo la metacognición, el rigor individual y la autonomía en su formación profesional." },
+        { t: "Evaluación por Desempeño: Bitácoras de Trabajo Colaborativo Auditables por Célula", d: "Integrar al esquema evaluativo el uso obligatorio de registros de control de aportes individuales en proyectos grupales (logs de plataformas de control de versiones). Mitiga la presencia de miembros pasivos y premia de manera justa el esfuerzo y liderazgo real demostrado en los talleres." }
+      ],
+      XAM: [
+        { t: "Evaluación Sumativa: Exámenes Estandarizados mediante Reactivos de Alta Fidelidad", d: "Estructurar la acreditación de la materia basándose exclusivamente en dos exámenes departamentales teóricos rigurosos compuestos por casos de opción múltiple y lámica aplicable. Las preguntas siguen metodologías institucionales estrictas (tipo CENEVAL o exámenes de certificación profesional internacional)." },
+        { t: "Evaluación Sumativa: Bancos de Preguntas Aleatorios y Algoritmos Antifraude", d: "Configurar las plataformas digitales institucionales con algoritmos que barajan preguntas y opciones de respuesta de manera única para cada alumno bajo condiciones estrictas de tiempo cronometrado y bloqueo de navegación, garantizando la equidad, transparencia y blindaje del proceso." },
+        { t: "Evaluación Sumativa: Ponderación de Curvas Estadísticas de Rendimiento Escolar", d: "Aplicar análisis matemáticos avanzados de discriminación de reactivos tras la captura masiva de calificaciones. Los ítems con tasas de error inusuales o fallas de diseño psicométrico se descartan de la muestra, ajustando la escala de notas de manera matemáticamente justa para el grupo." },
+        { t: "Evaluación Sumativa: Exámenes Parciales de Control de Barreras Conceptuales", d: "Planificar evaluaciones rápidas obligatorias al inicio de cada bloque temático avanzado del programa. Asegura que el alumno retiene de forma memorística y lógica los términos técnicos básicos indispensables antes de permitirle abordar densidades o variables conceptuales mayores." },
+        { t: "Evaluación Sumativa: Protocolos de Aplicación y Evidencia de Honestidad Académica", d: "Implementar medidas institucionales estrictas de supervisión en entornos virtuales o presenciales durante las aplicaciones de exámenes escritos, asegurando que la calificación final asentada en el acta refleje fielmente el capital de conocimiento individual construido por el estudiante." },
+        { t: "Evaluación Sumativa: Sesiones Mandatorias de Retroalimentación y Deconstrucción de Pruebas", d: "Dedicar la sesión de clase posterior a la entrega de notas a deconstruir analíticamente en vivo la lógica de cada reactivo. El docente explica las bases científicas y bibliográficas que validan la opción correcta, convirtiendo la prueba sumativa en un eslabón formativo adicional." }
+      ],
+      MIX: [
+        { t: "Evaluación Mixta: Esquema Híbrido Integral y Balance de Evidencias", d: "Estructurar un sistema de evaluación perfectamente equilibrado: el cincuenta por ciento de la ponderación total se asigna a exámenes teóricos estandarizados de control conceptual y el cincuenta por ciento restante se reserva exclusivamente para la evaluación procedural de proyectos tangibles en talleres." },
+        { t: "Evaluación Mixta: Hitos de Control de Entrada para Autorización de Prácticas de Taller", d: "Para que un estudiante tenga el derecho reglamentario de ejecutar la fase práctica, experimental o de simulación de un bloque temático, debe acreditar primero un examen teórico rápido con un puntaje mínimo de ochenta por ciento, blindando la seguridad operativa y el rigor del curso." },
+        { t: "Evaluación Mixta: Rúbricas de Evaluación Combinadas para Prototipos y Memorias", d: "Diseñar instrumentos de evaluación integrados que califican de manera simultánea la funcionalidad material del producto entregado por el alumno en el laboratorio y el rigor científico de la tesina, memoria técnica o reporte de investigación escrito que fundamenta dicho desarrollo." },
+        { t: "Evaluación Mixta: Exámenes Basados en Casos Prácticos de Resolución de Problemas", d: "Configurar las pruebas escritas abandonando por completo la memorización simple de conceptos; en su lugar, se plantean problemas de la industria donde el alumno debe calcular, diagnosticar y seleccionar la teoría adecuada mediante reactivos complejos estructurados." },
+        { t: "Evaluación Mixta: Ponderaciones Escalonadas por Unidad según la Naturaleza del Tema", d: "Adaptar el peso de los instrumentos según el bloque temático en curso: las unidades iniciales abstractas priorizan exámenes tradicionales de conceptos, mientras que las unidades finales de cierre concentran la totalidad de su calificación en el desempeño procedural de proyectos." },
+        { t: "Evaluación Mixta: Esquemas de Recuperación Académica Diferenciados por Tipo de Fallo", d: "Establecer rutas de nivelación personalizadas si el alumno reprueba un hito: si el fallo fue conceptual, realiza exámenes teóricos extraordinarios; si el fallo fue procedimental o de taller, repite las prácticas de laboratorio bajo tutoría guiada en horarios extraordinarios." }
+      ],
+      CON: [
+        { t: "Evaluación Continua: Bitácora Diaria de Progreso Procedural Comprometido", d: "Medir el desempeño diario mediante el registro sistemático de micro-entregables al final de cada sesión de clase. Permite al docente mapear curvas de aprendizaje individuales en tiempo real, detectando rezagos instruccionales antes de que se conviertan en fallas críticas al cierre del bloque." },
+        { t: "Evaluación Continua: Co-Evaluación Regulada mediante Paneles de Crítica Constructiva", d: "Incorporar dinámicas semanales donde los alumnos evalúan cruzadamente los avances de proyecto de sus compañeros utilizando rúbricas simplificadas. Desarrolla el pensamiento crítico, la capacidad de argumentación técnica y la asimilación de estándares de calidad colectivos." },
+        { t: "Evaluación Continua: Participación Activa Basada en la Resolución de Micro-Retos", d: "Asignar puntajes diarios mediante dinámicas interactivas de gamificación o solución de problemas rápidos en el pizarrón. Fomenta una cultura de asistencia comprometida, atención focalizada y sana competencia intelectual dentro del aula de clase de manera constante." },
+        { t: "Evaluación Continua: Portafolio de Ensayos Breves y Minutas de Discusión en Clase", d: "Evaluar la capacidad de síntesis escrita solicitando la entrega de una minuta técnica al cierre de cada debate grupal de lecturas. Consolida las habilidades de comunicación escrita de la población objetivo y asegura el procesamiento cognitivo de los temas revisados." },
+        { t: "Evaluación Continua: Evaluaciones de Seguimiento mediante Plataformas de Micro-Quizzes", d: "Aplicar breves cuestionarios digitales interactivos de cinco minutos al inicio de cada clase para verificar el estudio independiente de las lecturas asignadas. Mantiene un ritmo constante de estudio y evita la acumulación masiva de contenidos al final del curso." },
+        { t: "Evaluación Continua: Flexibilidad en la Ruta de Ponderación por Logros Demostrados", d: "Permitir que el estudiante elija, dentro de un rango regulado, el peso específico de ciertas actividades secundarias del curso según sus talentos particulares (exposición oral vs. reporte escrito), incrementando la motivación intrínseca y el compromiso estudiantil." }
+      ],
+      COM: [
+        { t: "Acreditación por Competencia: Examen de Suficiencia Práctica de Barrera Total", d: "Diseñar una prueba final de carácter unificado y práctico donde el estudiante debe demostrar el dominio absoluto de las competencias laborales del curso en un entorno real o simulado de alta fidelidad. La reprobación de esta prueba anula automáticamente la acreditación general de la materia." },
+        { t: "Acreditación por Competencia: Rúbricas de Certificación Alineadas con Estándares Laborales", d: "Evaluar el desempeño utilizando los mismos parámetros de medición y criterios de éxito que emplean las empresas de certificación internacional o los organismos de regulación profesional, garantizando que el egresado posee las destrezas vigentes del mercado." },
+        { t: "Acreditación por Competencia: Pruebas de Desempeño a Ciegas sin Intervención Docente", d: "La evaluación es dictaminada por un comité de profesores ajenos al curso o evaluadores externos independientes que califican los productos finales de forma anónima (codificados por número de control), eliminando sesgos afectivos y garantizando la imparcialidad." },
+        { t: "Acreditación por Competencia: Simulación Inmersiva de Crisis o Fallas en Equipamiento", d: "Enfrentar al estudiante a un escenario donde los sistemas o maquinarias presentan un fallo crítico imprevisto. El examen mide el tiempo de respuesta, el diagnóstico lógico ejecutado y la efectividad de la solución aplicada bajo condiciones de alta presión." },
+        { t: "Acreditación por Competencia: Portafolio de Evidencias con Validación de Clientes Reales", d: "Exigir que los proyectos desarrollados durante el curso hayan sido implementados o validados por una empresa, institución o cliente social real mediante cartas de satisfacción técnica, vinculando la acreditación con el impacto social directo." },
+        { t: "Acreditación por Competencia: Banco de Retos de Ejecución Aleatoria de Complejidad Homóloga", d: "El estudiante extrae al azar el caso práctico o problema técnico que deberá resolver de forma individual el día de su examen final de un banco institucional cerrado, garantizando el blindaje metodológico del proceso de acreditación." }
+      ]
+    };
+
+    let datosMemoriaPDF = {}; 
+
+    // PROGRAMACIÓN DE FECHA AUTOMÁTICA
+    document.addEventListener("DOMContentLoaded", () => {
+      const inputFecha = document.getElementById("fecha-curriculo");
+      if (inputFecha) {
+        const hoy = new Date();
+        inputFecha.value = hoy.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+    });
+
+    // --- MANEJO LOGÍSTICO DE PANTALLAS INTERACTIVAS ---
+    function irAlConfigurador() {
+      document.getElementById("seccionInformacion").style.display = "none";
+      document.getElementById("seccionConfiguracion").style.display = "block";
+    }
+
+    function irAInformacion() {
+      document.getElementById("seccionConfiguracion").style.display = "none";
+      document.getElementById("panelResultados").style.display = "none";
+      document.getElementById("seccionInformacion").style.display = "block";
+    }
+
+    // --- PROCESADOR DE RESPUESTAS ---
+    function generarPlanCurricular() {
+      const coordinador = document.getElementById("coordinador").value.trim();
+      const carrera = document.getElementById("carrera").value.trim();
+
+      if (!coordinador || !carrera) {
+        alert("Por favor, ingrese el nombre del Diseñador/Coordinador y el Programa de estudios correspondientes.");
+        return;
+      }
+
+      const dos = document.getElementById("dosificacion").value;
+      const bib = document.getElementById("bibliografia").value;
+      const acr = document.getElementById("acreditacion").value;
+
+      datosMemoriaPDF = {
+        coordinador: coordinador.toUpperCase(),
+        carrera: carrera.toUpperCase(),
+        fecha: document.getElementById("fecha-curriculo").value,
+        estrategias: []
+      };
+
+      // Mantiene intacta la inyección de los 6 resultados por bloque seleccionado
+      (catalogoCurriculo[dos] || []).forEach(est => datosMemoriaPDF.estrategias.push(est));
+      (catalogoCurriculo[bib] || []).forEach(est => datosMemoriaPDF.estrategias.push(est));
+      (catalogoCurriculo[acr] || []).forEach(est => datosMemoriaPDF.estrategias.push(est));
+
+      const contenedor = document.getElementById("contenedorPropuestas");
+      contenedor.innerHTML = ""; 
+
+      datosMemoriaPDF.estrategias.forEach(item => {
+        contenedor.innerHTML += `
+          <div class="resultado-item">
+            <div class="resultado-titulo">🔹 ${item.t}</div>
+            <div class="resultado-descripcion">${item.d}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById("panelResultados").style.display = "block";
+      document.getElementById("panelResultados").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- EXPORTACIÓN DE RESULTADOS A DOCUMENTO PDF ---
+    function descargarCurriculoPDF() {
+      const contenedorPDF = document.createElement("div");
+      contenedorPDF.style.position = "absolute";
+      contenedorPDF.style.left = "-9999px";
+      contenedorPDF.style.padding = "40px";
+      contenedorPDF.style.fontFamily = "Arial, sans-serif";
+      contenedorPDF.style.color = "#1e293b";
+      contenedorPDF.style.backgroundColor = "#ffffff";
+      contenedorPDF.style.width = "750px";
+
+      let filasEstrategiasHTML = "";
+      datosMemoriaPDF.estrategias.forEach(item => {
+        filasEstrategiasHTML += `
+          <tr style="background-color: #ffffff; page-break-inside: avoid;">
+            <td style="padding: 14px; border: 1px solid #cbd5e1; font-weight: bold; color: #d67d00; width: 35%; vertical-align: top; font-size: 12px;">${item.t}</td>
+            <td style="padding: 14px; border: 1px solid #cbd5e1; text-align: justify; line-height: 1.6; font-size: 12px; color: #334155;">${item.d}</td>
+          </tr>
+        `;
+      });
+
+      contenedorPDF.innerHTML = `
+        <div style="border: 2px solid #f19711; padding: 30px; border-radius: 8px; background-color: #ffffff;">
+          <h2 style="color: #d67d00; text-align: center; margin-top: 0; border-bottom: 2px solid #f19711; padding-bottom: 15px; font-size: 18px;">
+            MATRIZ TÉCNICA DE DISEÑO Y PLANIFICACIÓN CURRICULAR
+          </h2>
+          
+          <p style="font-size: 11px; color: #64748b; margin-top: 10px; text-align: center;"><strong>Sistema de Validación y Dosificación Académica • A2G</strong></p>
+          
+          <table style="width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 12px;">
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold; width: 35%;">Coordinador / Diseñador:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; font-weight: bold; background-color: #ffffff;">${datosMemoriaPDF.coordinador}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Programa de Estudios:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #ffffff;">${datosMemoriaPDF.carrera}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #f1f5f9; font-weight: bold;">Fecha de Emisión:</td>
+              <td style="padding: 10px; border: 1px solid #cbd5e1; background-color: #ffffff;">${datosMemoriaPDF.fecha}</td>
+            </tr>
+          </table>
+
+          <h3 style="color: #d67d00; margin-top: 30px; font-size: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Lineamientos Técnico-Pedagógicos Autorizados</h3>
+          
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 15px;">
+            <thead>
+              <tr style="background-color: #f1f5f9; color: #334155;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1; text-align: left; width: 35%;">Dimensión Analizada</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1; text-align: left;">Desglose Pedagógico de Criterios Estructurados</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filasEstrategiasHTML}
+            </tbody>
+          </table>
+
+          <div style="margin-top: 35px; background-color: #f8fafc; border-left: 4px solid #f19711; padding: 15px; font-size: 11px; color: #475569; text-align: justify; line-height: 1.5; page-break-inside: avoid;">
+            <strong>Declaración de Validación:</strong> El presente documento constituye una evidencia formal de la estructuración didáctica de la materia. Los componentes guardados en esta matriz observan fielmente los criterios de dosificación horaria institucional, pertinencia de acervos y sistemas homologados de evaluación.
+          </div>
+
+          <div style="margin-top: 70px; text-align: center; page-break-inside: avoid;">
+            <div style="width: 250px; margin: 0 auto; border-top: 1px solid #475569; padding-top: 8px; font-size: 12px; font-weight: bold; color: #475569;">
+              Firma de Autorización Curricular
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(contenedorPDF);
+
+      const opcionesImpresion = {
+        margin:       15,
+        filename:     `Diseno_Curricular_${datosMemoriaPDF.carrera.replace(/\s+/g, '_')}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opcionesImpresion).from(contenedorPDF).save().then(() => {
+        document.body.removeChild(contenedorPDF);
+      });
+    }
+  </script>
+</body>
+</html>

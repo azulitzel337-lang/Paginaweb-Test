@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2G</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght=700;900&family=DM+Sans:wght=400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+  <style>
+    body {
+      margin: 0; padding: 0; /* Elimina los márgenes y espacios por defecto del navegador */
+      font-family: 'DM Sans', sans-serif; /* Aplica la tipografía DM Sans a toda la página */
+      background-color: #011618; /* Color de fondo oscuro de respaldo */
+      min-height: 100vh; /* Fuerza al cuerpo a ocupar el 100% de la altura de la pantalla */
+      display: flex; align-items: center; justify-content: center; /* Centra el contenido vertical y horizontalmente */
+      position: relative; overflow-x: hidden; /* Evita que aparezca una barra de desplazamiento horizontal */
+    }
+    
+    .bg-image {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
+      background: url('imagenes/fondo1.png') no-repeat center center/cover; /* Carga la imagen de fondo de tus engranajes */
+      z-index: 1; /* Coloca la imagen en la capa inferior primaria */
+    }
+    
+    /* CAPA DE SUPERPOSICIÓN: MISMO TONO VERDE ESMERALDA SUAVE DE LA PÁGINA PRINCIPAL */
+    .bg-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
+      background: linear-gradient(135deg, rgba(4, 138, 119, 0.6) 0%, rgba(2, 53, 69, 0.75) 100%); /* Degradado translúcido verde esmeralda */
+      z-index: 2; /* Coloca la capa verde justo encima de la imagen de fondo */
+    }
+    
+    .header-navigation {
+      position: absolute; top: 30px; left: 0; width: 100%; /* Lo sitúa en la parte superior ocupando todo el ancho */
+      display: flex; justify-content: space-between; align-items: center; /* Separa los elementos a los extremos */
+      padding: 0 40px; box-sizing: border-box; z-index: 100; /* Añade margen interno y lo trae al frente */
+    }
+    
+    .brand-title {
+      font-family: 'Playfair Display', serif; font-size: 2.8rem; /* Fuente clásica y tamaño grande */
+      font-weight: 900; color: #ffffff; margin: 0; /* Color blanco sin márgenes */
+    }
+    
+    .btn-back {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); /* Fondo muy sutil y borde fino */
+      color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 8px; /* Texto blanco, esquinas redondeadas */
+      font-weight: 500; font-size: 1rem; transition: all 0.3s ease; /* Animación de transición suave */
+    }
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.2); /* Se aclara ligeramente el botón al pasar el cursor */
+    }
+
+    .main-container {
+      max-width: 1200px; width: 100%; padding: 120px 20px 40px 20px; /* Ancho máximo y espacio superior para no chocar con el título */
+      position: relative; z-index: 10; /* Lo posiciona sobre las capas de fondo */
+      display: flex; flex-direction: column; align-items: center; gap: 35px; /* Alineación en columna con separación uniforme */
+    }
+    
+    .welcome-panel {
+      background: rgba(2, 25, 30, 0.4); /* Fondo oscuro semitransparente que unifica las propiedades de opacidad */
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); /* Efecto esmerilado de vidrio borroso */
+      border: 1px solid rgba(255, 255, 255, 0.12); /* Borde blanco muy delgado y elegante */
+      padding: 35px; border-radius: 18px; width: 100%; box-sizing: border-box; /* Espaciado interno y esquinas curvas */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); /* Sombra suave hacia abajo */
+    }
+    .welcome-panel p {
+      color: #ffffff; line-height: 1.7; text-align: justify; /* Texto blanco, justificado y con buena separación de líneas */
+      font-size: 1.1rem; margin: 0; /* Tamaño de letra cómodo sin márgenes extras */
+    }
+    
+    .section-subtitle {
+      color: #ffffff; /* Modificado de cian a blanco puro para máxima legibilidad */
+      text-transform: uppercase; font-size: 1rem; /* Texto en mayúsculas completas */
+      font-weight: 700; letter-spacing: 2px; align-self: flex-start; margin: 10px 0 0 5px; /* Espaciado de letras ampliado */
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); /* Sombra negra para evitar que se pierda sobre el fondo esmeralda */
+    }
+
+    .areas-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Rejilla automática adaptable */
+      gap: 25px; width: 100%; /* Separación entre tarjetas de 25 píxeles */
+    }
+
+    /* BOTONES/TARJETAS DE ÁREA CONFIGURADAS CON TRANSPARENCIA DE BASE */
+    .area-card {
+      background: rgba(2, 25, 30, 0.45); /* Capa con transparencia base óptima */
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); /* Esmerilado interno */
+      padding: 30px; border-radius: 16px; box-sizing: border-box; /* Espacio interior y curvas */
+      display: flex; flex-direction: column; justify-content: space-between; /* Distribuye el contenido arriba y el enlace abajo */
+      min-height: 280px; text-decoration: none; /* Altura mínima fija y quita el subrayado general */
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición premium para el efecto hover */
+    }
+    
+    /* BORDES SUPERIORES CON COLORES TEMÁTICOS IDENTIFICATIVOS PARA PEDAGOGÍA */
+    .card-1 { border-top: 4px solid #14b8a6; } /* Esmeralda/Teal */
+    .card-2 { border-top: 4px solid #06b6d4; } /* Cian */
+    .card-3 { border-top: 4px solid #3b82f6; } /* Azul */
+    .card-4 { border-top: 4px solid #f59e0b; } /* Ámbar/Amarillo */
+    .card-5 { border-top: 4px solid #ef4444; } /* Rojo */
+    .card-6 { border-top: 4px solid #8b5cf6; } /* Violeta/Morado */
+
+    /* EFECTO HOVER: AL PASAR EL CURSOR SE RELLENAN COMPLETAMENTE CON SU PROPIO COLOR */
+    .card-1:hover { background: #14b8a6; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(20, 184, 166, 0.4); }
+    .card-2:hover { background: #06b6d4; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4); }
+    .card-3:hover { background: #3b82f6; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4); }
+    .card-4:hover { background: #f59e0b; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4); }
+    .card-5:hover { background: #ef4444; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4); }
+    .card-6:hover { background: #8b5cf6; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4); }
+
+    .card-top {
+      display: flex; flex-direction: column; gap: 12px; /* Alineación vertical interna para el icono y título */
+    }
+    
+    .card-icon {
+      font-size: 1.6rem; margin: 0; text-align: left; /* Tamaño de los emojis de los iconos */
+    }
+    
+    .card-title {
+      color: #ffffff; font-size: 1.25rem; font-weight: 700; /* Títulos en blanco y negrita por defecto */
+      margin: 0; text-align: left; line-height: 1.4; /* Alineación a la izquierda */
+    }
+
+    .card-details {
+      color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin: 8px 0 0 0;
+    }
+
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; /* Separa el texto de la flecha */
+      margin-top: 20px; /* Margen de separación con el título superior */
+    }
+    
+    /* COLORES ORIGINALES DE LOS TEXTOS "INGRESAR ÁREA" */
+    .card-1 .action-text { color: #14b8a6; }
+    .card-2 .action-text { color: #06b6d4; }
+    .card-3 .action-text { color: #3b82f6; }
+    .card-4 .action-text { color: #f59e0b; }
+    .card-5 .action-text { color: #ef4444; }
+    .card-6 .action-text { color: #8b5cf6; }
+    
+    .action-text {
+      font-size: 0.9rem; font-weight: 700; text-transform: uppercase; /* Formato en mayúsculas pequeñas y gruesas */
+      letter-spacing: 1px; transition: color 0.3s ease; /* Transición de color rápida */
+    }
+    
+    /* COLORES ORIGINALES DE LAS FLECHAS */
+    .card-1 .action-arrow { color: #14b8a6; }
+    .card-2 .action-arrow { color: #06b6d4; }
+    .card-3 .action-arrow { color: #3b82f6; }
+    .card-4 .action-arrow { color: #f59e0b; }
+    .card-5 .action-arrow { color: #ef4444; }
+    .card-6 .action-arrow { color: #8b5cf6; }
+
+    .action-arrow {
+      font-size: 1.5rem; /* Tamaño de flecha aumentado significativamente para mayor visibilidad */
+      font-weight: 700; transition: all 0.3s ease; /* Transición suave de movimiento */
+    }
+
+    /* CAMBIO DE TEXTOS INTERNOS A BLANCO PURO CUANDO LA TARJETA ENTRA EN HOVER */
+    .area-card:hover .action-text, 
+    .area-card:hover .action-arrow,
+    .area-card:hover .card-details {
+      color: #ffffff; /* Obliga a que todo pase a blanco sobre el fondo de color duro */
+    }
+    
+    /* EFECTO DE DESPLAZAMIENTO EXTRA EN LA FLECHA AL HACER HOVER */
+    .area-card:hover .action-arrow {
+      transform: translateX(4px); /* Mueve la flecha levemente a la derecha dando dinamismo */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-overlay"></div> 
+  <div class="bg-image"></div> 
+  
+  <div class="header-navigation">
+    <h2 class="brand-title">A2G</h2>
+    <a href="index.html" class="btn-back">← Atrás</a>
+  </div>
+
+  <div class="main-container">
+    <main class="welcome-panel">
+      <p>
+        <strong>Bienvenido al Área de Pedagogía de A2G.</strong> Este espacio está diseñado como una suite centralizada de herramientas educativas avanzadas para directores, coordinadores y docentes que buscan optimizar los procesos de enseñanza y aprendizaje. Aquí encontrará módulos clave para mapear los canales de asimilación sensorial de los estudiantes, estructurar microplaneaciones curriculares, desplegar matrices estratégicas basadas en el DUA y ejecutar tamizajes de rendimiento escolar. Al ingresar a cualquiera de las divisiones técnicas, la plataforma procesará de manera automatizada la información cuantitativa y cualitativa para la integración y descarga de reportes profesionales en formato PDF.
+      </p>
+    </main>
+
+    <h3 class="section-subtitle">Sub-áreas Profesionales de Evaluación</h3>
+
+    <div class="areas-grid">
+      
+      <a href="vak.html" class="area-card card-1">
+        <div class="card-top">
+          <p class="card-icon">📊</p>
+          <h4 class="card-title">1. Canales de Asimilación Sensorial (VAK)</h4>
+          <p class="card-details">Evaluación de preferencias perceptuales: Estilo Visual, Auditivo y Kinestésico mediante reactivos de control.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="estrategias.html" class="area-card card-2">
+        <div class="card-top">
+          <p class="card-icon">🎯</p>
+          <h4 class="card-title">2. Estrategias y Dinámicas Avanzadas</h4>
+          <p class="card-details">Propuestas de acción basadas en objetivos DUA, aprendizaje colaborativo y metacognición en el aula.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="rendimiento.html" class="area-card card-3">
+        <div class="card-top">
+          <p class="card-icon">📈</p>
+          <h4 class="card-title">3. Diagnóstico de Rendimiento Escolar</h4>
+          <p class="card-details">Tamizaje e identificación cuantitativa de hábitos de estudio, gestión del tiempo y factores de riesgo de rezago.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="curriculo.html" class="area-card card-4">
+        <div class="card-top">
+          <p class="card-icon">🛠️</p>
+          <h4 class="card-title">4. Microplaneación y Diseño Curricular</h4>
+          <p class="card-details">Maquetador estructural para la dosificación técnica de objetivos instruccionales, temarios y criterios evaluativos.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="evaluacion.html" class="area-card card-5">
+        <div class="card-top">
+          <p class="card-icon">🏢</p>
+          <h4 class="card-title">5. Diseñador de Sistemas de Evaluación Educativa</h4>
+          <p class="card-details">Evaluadores educativos, diseñadores de reactivos institucionales y comités de acreditación escolar.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="formatos.html" class="area-card card-6">
+        <div class="card-top">
+          <p class="card-icon">🎨</p>
+          <h4 class="card-title">6. Plantillas de Diseño Alternativo</h4>
+          <p class="card-details">Catálogo interactivo de maquetas de rúbricas y mapas de calor personalizados para juntas directivas.</p>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Ingresar Área</span>
+          <span class="action-arrow">→</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
