@@ -1,0 +1,9 @@
+# GitHub Pages configuration
+# This file disables Jekyll processing to serve plain HTML
+
+# Tell Jekyll to not process anything
+exclude:
+  - assets
+  
+# Use the following to disable Jekyll entirely for this repo
+# Uncomment if needed - for now we're excluding assets from processing
