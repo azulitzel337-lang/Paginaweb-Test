@@ -1,144 +1,145 @@
 <!DOCTYPE html> <html lang="es"> <head>
-  <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>A2G</title> <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght=700;900&family=DM+Sans:wght=400;500;700&display=swap" rel="stylesheet"/>
-  <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
-  <style>
-    body {
-      margin: 0; padding: 0; /* Elimina los márgenes y espacios por defecto del navegador */
-      font-family: 'DM Sans', sans-serif; /* Aplica la tipografía DM Sans a toda la página */
-      background-color: #011618; /* Color de fondo oscuro de respaldo */
-      min-height: 100vh; /* Fuerza al cuerpo a ocupar el 100% de la altura de la pantalla */
-      display: flex; align-items: center; justify-content: center; /* Centra el contenido vertical y horizontalmente */
-      position: relative; overflow-x: hidden; /* Evita que aparezca una barra de desplazamiento horizontal */
-    }
-    .bg-image {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
-      background: url('imagenes/fondo1.png') no-repeat center center/cover; /* Carga la imagen de fondo de tus engranajes */
-      z-index: 1; /* Coloca la imagen en la capa inferior primaria */
-    }
-    
-    /* CAPA DE SUPERPOSICIÓN VERDE ESMERALDA */
-    .bg-overlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
-      background: linear-gradient(135deg, rgba(4, 138, 119, 0.6) 0%, rgba(2, 53, 69, 0.75) 100%); /* Degradado translúcido verde esmeralda */
-      z-index: 2; /* Coloca la capa verde justo encima de la imagen de fondo */
-    }
-    .corner-logo {
-      position: fixed; top: 20px; left: 25px; width: 55px; height: 55px; /* Define posición y dimensiones fijas del logotipo */
-      border-radius: 50%; z-index: 100; object-fit: cover; /* Redondea el logotipo y asegura que el contenido no se deforme */
-    }
-    .main-container {
-      max-width: 900px; width: 100%; padding: 40px 20px; /* Ancho máximo y rellenos interiores del bloque central */
-      text-align: center; position: relative; z-index: 10; /* Centra el texto y posiciona el contenedor sobre el fondo */
-      display: flex; flex-direction: column; align-items: center; /* Alineación de elementos internos en columna vertical */
-    }
-    .title-brand {
-      font-family: 'Playfair Display', serif; font-size: 5.5rem; /* Configura fuente clásica elegante y un tamaño de letra muy grande */
-      font-weight: 900; color: #ffffff; margin: 0; letter-spacing: 3px; /* Color blanco, peso fuerte y espacio entre letras */
-      text-shadow: 0 0 20px rgba(255, 255, 255, 0.2); /* Brillo blanco suave difuminado detrás del título */
-    }
-    
-    /* SUBTÍTULO EN BLANCO RESALTADO */
-    .subtitle-brand {
-      color: #ffffff; /* Color blanco puro para máxima legibilidad */
-      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.4rem; /* Tipo de letra moderno y grueso */
-      margin: 10px 0 30px 0; /* Márgenes verticales para espaciar el texto */
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); /* Sombra oscura para separar las letras del fondo verde */
-    }
-    
-    /* PANEL CENTRAL CON FONDO OSCURO */
-    .description-panel {
-      background: rgba(1, 20, 22, 0.75); /* Opacidad a 0.75 para que las letras blancas resalten perfectamente */
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); /* Efecto esmerilado de vidrio borroso */
-      border: 1px solid rgba(255, 255, 255, 0.15); /* Borde blanco sutil */
-      padding: 40px; border-radius: 18px; margin-bottom: 35px; width: 100%; /* Estructura interna del panel */
-      box-sizing: border-box; /* Asegura que el padding no deforme las dimensiones del panel */
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); /* Sombra perimetral más profunda */
-    }
-    .description-panel p {
-      color: #ffffff; line-height: 1.8; text-align: justify; /* Texto de descripción blanco, espaciado y justificado */
-      font-size: 1.15rem; margin: 0; /* Tamaño cómodo para lectura */
-    }
-    
-    .main-buttons-container {
-      display: flex; gap: 25px; justify-content: center; /* Alinea los botones en fila horizontal con espacio entre ellos */
-      width: 100%; margin-bottom: 35px; flex-wrap: wrap; /* Permite que salten de línea en pantallas pequeñas */
-    }
-    
-    /* BOTONES CON BRILLO EXPANSIVO TRASERO EN HOVER */
-    .btn-glow {
-      padding: 16px 38px; font-size: 1.2rem; font-weight: 700; color: #ffffff; /* Ajustes estructurales de los botones */
-      text-decoration: none; border-radius: 12px; display: flex; /* Quita el subrayado y los convierte en contenedores flexibles */
-      align-items: center; gap: 12px; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición de movimiento suave */
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Sombra estática del botón */
-      box-sizing: border-box;
-    }
-    .btn-psico {
-      background: #2277cc; /* Color azul plano de base */
-      border: none; /* Sin bordes extras de línea */
-    }
-    .btn-psico:hover {
-      background: #2277cc; /* Mantiene el fondo azul original */
-      transform: translateY(-2px); /* Eleva el botón ligeramente */
-      box-shadow: 0 0 30px rgba(34, 119, 204, 0.8), 0 0 15px rgba(34, 119, 204, 0.4); /* Proyecta un brillo neón azul por detrás */
-    }
-    .btn-peda {
-      background: #00aa66; /* Color verde plano de base */
-      border: none; /* Sin bordes extras de línea */
-    }
-    .btn-peda:hover {
-      background: #00aa66; /* Mantiene el fondo verde original */
-      transform: translateY(-2px); /* Eleva el botón ligeramente */
-      box-shadow: 0 0 30px rgba(0, 170, 102, 0.8), 0 0 15px rgba(0, 170, 102, 0.4); /* Proyecta un brillo neón verde por detrás */
-    }
-    
-    /* CAMBIOS AQUÍ: PANEL DE AVISO CON MÁS ENFOQUE NARANJA Y CONTRASTE MEJORADO */
-    .warning-panel {
-      background: rgba(10, 6, 1, 0.85); /* Fondo mucho más oscuro para que resalte cualquier tono naranja encima */
-      border: 1px solid #ff7700; /* Borde de color naranja intenso */
-      padding: 25px; border-radius: 12px; text-align: justify; width: 100%; /* Estructura interna */
-      box-sizing: border-box;
-      box-shadow: 0 0 15px rgba(255, 119, 0, 0.2); /* Sutil resplandor naranja exterior */
-    }
-    .warning-panel h4 {
-      color: #ff8800; margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 700; /* Naranja encendido para el título principal */
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); /* Despega el título del fondo */
-    }
-    .warning-panel p {
-      font-size: 1rem; 
-      color: #ffaa44; /* NUEVO: Letras del párrafo en un tono naranja claro súper legible y brillante */
-      margin: 0; line-height: 1.6;
-    }
-    .warning-panel strong {
-      color: #ffddaa; /* Las letras en negrita resaltan en un tono crema cálido muy elegante */
-      font-weight: 700;
-    }
-  </style>
+   <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>A2G</title> <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="styles.css">
+   <link rel="icon" href="imagenes/logo2.jpeg" type="image/jpeg">
+   <style>
+     body {
+       margin: 0; padding: 0; /* Elimina los márgenes y espacios por defecto del navegador */
+       font-family: 'DM Sans', sans-serif; /* Aplica la tipografía DM Sans a toda la página */
+       background-color: #011618; /* Color de fondo oscuro de respaldo */
+       min-height: 100vh; /* Fuerza al cuerpo a ocupar el 100% de la altura de la pantalla */
+       display: flex; align-items: center; justify-content: center; /* Centra el contenido vertical y horizontalmente */
+       position: relative; overflow-x: hidden; /* Evita que aparezca una barra de desplazamiento horizontal */
+     }
+     .bg-image {
+       position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
+       background: url('imagenes/fondo1.png') no-repeat center center/cover; /* Carga la imagen de fondo de tus engranajes */
+       z-index: 1; /* Coloca la imagen en la capa inferior primaria */
+     }
+     
+     /* CAPA DE SUPERPOSICIÓN VERDE ESMERALDA */
+     .bg-overlay {
+       position: fixed; top: 0; left: 0; width: 100%; height: 100%; /* Cubre toda la pantalla de forma fija */
+       background: linear-gradient(135deg, rgba(4, 138, 119, 0.6) 0%, rgba(2, 53, 69, 0.75) 100%); /* Degradado translúcido verde esmeralda */
+       z-index: 2; /* Coloca la capa verde justo encima de la imagen de fondo */
+     }
+     .corner-logo {
+       position: fixed; top: 20px; left: 25px; width: 55px; height: 55px; /* Define posición y dimensiones fijas del logotipo */
+       border-radius: 50%; z-index: 100; object-fit: cover; /* Redondea el logotipo y asegura que el contenido no se deforme */
+     }
+     .main-container {
+       max-width: 900px; width: 100%; padding: 40px 20px; /* Ancho máximo y rellenos interiores del bloque central */
+       text-align: center; position: relative; z-index: 10; /* Centra el texto y posiciona el contenedor sobre el fondo */
+       display: flex; flex-direction: column; align-items: center; /* Alineación de elementos internos en columna vertical */
+     }
+     .title-brand {
+       font-family: 'Playfair Display', serif; font-size: 5.5rem; /* Configura fuente clásica elegante y un tamaño de letra muy grande */
+       font-weight: 900; color: #ffffff; margin: 0; letter-spacing: 3px; /* Color blanco, peso fuerte y espacio entre letras */
+       text-shadow: 0 0 20px rgba(255, 255, 255, 0.2); /* Brillo blanco suave difuminado detrás del título */
+     }
+     
+     /* SUBTÍTULO EN BLANCO RESALTADO */
+     .subtitle-brand {
+       color: #ffffff; /* Color blanco puro para máxima legibilidad */
+       font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.4rem; /* Tipo de letra moderno y grueso */
+       margin: 10px 0 30px 0; /* Márgenes verticales para espaciar el texto */
+       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); /* Sombra oscura para separar las letras del fondo verde */
+     }
+     
+     /* PANEL CENTRAL CON FONDO OSCURO */
+     .description-panel {
+       background: rgba(1, 20, 22, 0.75); /* Opacidad a 0.75 para que las letras blancas resalten perfectamente */
+       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); /* Efecto esmerilado de vidrio borroso */
+       border: 1px solid rgba(255, 255, 255, 0.15); /* Borde blanco sutil */
+       padding: 40px; border-radius: 18px; margin-bottom: 35px; width: 100%; /* Estructura interna del panel */
+       box-sizing: border-box; /* Asegura que el padding no deforme las dimensiones del panel */
+       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); /* Sombra perimetral más profunda */
+     }
+     .description-panel p {
+       color: #ffffff; line-height: 1.8; text-align: justify; /* Texto de descripción blanco, espaciado y justificado */
+       font-size: 1.15rem; margin: 0; /* Tamaño cómodo para lectura */
+     }
+     
+     .main-buttons-container {
+       display: flex; gap: 25px; justify-content: center; /* Alinea los botones en fila horizontal con espacio entre ellos */
+       width: 100%; margin-bottom: 35px; flex-wrap: wrap; /* Permite que salten de línea en pantallas pequeñas */
+     }
+     
+     /* BOTONES CON BRILLO EXPANSIVO TRASERO EN HOVER */
+     .btn-glow {
+       padding: 16px 38px; font-size: 1.2rem; font-weight: 700; color: #ffffff; /* Ajustes estructurales de los botones */
+       text-decoration: none; border-radius: 12px; display: flex; /* Quita el subrayado y los convierte en contenedores flexibles */
+       align-items: center; gap: 12px; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición de movimiento suave */
+       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Sombra estática del botón */
+       box-sizing: border-box;
+     }
+     .btn-psico {
+       background: #2277cc; /* Color azul plano de base */
+       border: none; /* Sin bordes extras de línea */
+     }
+     .btn-psico:hover {
+       background: #2277cc; /* Mantiene el fondo azul original */
+       transform: translateY(-2px); /* Eleva el botón ligeramente */
+       box-shadow: 0 0 30px rgba(34, 119, 204, 0.8), 0 0 15px rgba(34, 119, 204, 0.4); /* Proyecta un brillo neón azul por detrás */
+     }
+     .btn-peda {
+       background: #00aa66; /* Color verde plano de base */
+       border: none; /* Sin bordes extras de línea */
+     }
+     .btn-peda:hover {
+       background: #00aa66; /* Mantiene el fondo verde original */
+       transform: translateY(-2px); /* Eleva el botón ligeramente */
+       box-shadow: 0 0 30px rgba(0, 170, 102, 0.8), 0 0 15px rgba(0, 170, 102, 0.4); /* Proyecta un brillo neón verde por detrás */
+     }
+     
+     /* CAMBIOS AQUÍ: PANEL DE AVISO CON MÁS ENFOQUE NARANJA Y CONTRASTE MEJORADO */
+     .warning-panel {
+       background: rgba(10, 6, 1, 0.85); /* Fondo mucho más oscuro para que resalte cualquier tono naranja encima */
+       border: 1px solid #ff7700; /* Borde de color naranja intenso */
+       padding: 25px; border-radius: 12px; text-align: justify; width: 100%; /* Estructura interna */
+       box-sizing: border-box;
+       box-shadow: 0 0 15px rgba(255, 119, 0, 0.2); /* Sutil resplandor naranja exterior */
+     }
+     .warning-panel h4 {
+       color: #ff8800; margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 700; /* Naranja encendido para el título principal */
+       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); /* Despega el título del fondo */
+     }
+     .warning-panel p {
+       font-size: 1rem; 
+       color: #ffaa44; /* NUEVO: Letras del párrafo en un tono naranja claro súper legible y brillante */
+       margin: 0; line-height: 1.6;
+     }
+     .warning-panel strong {
+       color: #ffddaa; /* Las letras en negrita resaltan en un tono crema cálido muy elegante */
+       font-weight: 700;
+     }
+   </style>
 </head>
 <body>
 
-  <img src="imagenes/logo.jpeg" alt="Logo" class="corner-logo"> <div class="bg-overlay"></div> <div class="bg-image"></div> <div class="main-container">
-    <h1 class="title-brand">PsicoTest</h1> <p class="subtitle-brand">Instrumentación Psicométrica Objetiva y Funcional</p> <main class="description-panel">
-      <p>
-        <strong>Bienvenidos a nuestra plataforma.</strong> Somos un ecosistema digital especializado en la gestión integral de baterías psicométricas modernas y 
-        matrices pedagogicas. Este sistema opera como un concentrador de herramientas diagnósticas, permitiendo a los profesionales de la salud mental y la educación 
-        aplicar pruebas de espectro clínico, promediar perfiles cognitivos en tiempo real y diseñar propuestas curriculares estructuradas. A través de algoritmos de 
-        tabulación matemática automatizada, el portal procesa las respuestas ingresadas y genera reportes institucionales detallados en formato PDF, optimizando los 
-        tiempos de corrección y minimizando el margen de error en el cálculo de puntuaciones brutas y conversión a baremos normativos.
-      </p>
-    </main>
+   <img src="imagenes/logo.jpeg" alt="Logo" class="corner-logo"> <div class="bg-overlay"></div> <div class="bg-image"></div> <div class="main-container">
+     <h1 class="title-brand">PsicoTest</h1> <p class="subtitle-brand">Instrumentación Psicométrica Objetiva y Funcional</p> <main class="description-panel">
+       <p>
+         <strong>Bienvenidos a nuestra plataforma.</strong> Somos un ecosistema digital especializado en la gestión integral de baterías psicométricas modernas y 
+         matrices pedagogicas. Este sistema opera como un concentrador de herramientas diagnósticas, permitiendo a los profesionales de la salud mental y la educación 
+         aplicar pruebas de espectro clínico, promediar perfiles cognitivos en tiempo real y diseñar propuestas curriculares estructuradas. A través de algoritmos de 
+         tabulación matemática automatizada, el portal procesa las respuestas ingresadas y genera reportes institucionales detallados en formato PDF, optimizando los 
+         tiempos de corrección y minimizando el margen de error en el cálculo de puntuaciones brutas y conversión a baremos normativos.
+       </p>
+     </main>
 
-    <div class="main-buttons-container">
-      <a href="psicologia.html" class="btn-glow btn-psico">🧠 Área de Psicología &nbsp;→</a>
-      <a href="pedagogia.html" class="btn-glow btn-peda">✏️ Área de Pedagogía &nbsp;→</a>
-    </div>
+     <div class="main-buttons-container">
+       <a href="psicologia.html" class="btn-glow btn-psico">🧠 Área de Psicología &nbsp;→</a>
+       <a href="pedagogia.html" class="btn-glow btn-peda">✏️ Área de Pedagogía &nbsp;→</a>
+     </div>
 
-    <section class="warning-panel">
-      <h4>⚠️ Aviso de Responsabilidad Técnico:</h4>
-      <p>
-        Toda herramienta cuantitativa posee un margen de error estadístico intrínseco. Los algoritmos pueden fallar o sesgarse por factores externos del evaluado. <strong>Este sistema NO emite diagnósticos finales.</strong> Es una herramienta de apoyo que debe ser auditada por un especialista facultado. <strong>Consulte siempre a un profesional antes de tomar decisiones basadas en estos reportes.</strong> Al usar esta plataforma, usted reconoce que los datos son referenciales y no absolutos.
-      </p>
-    </section>
-  </div>
+     <section class="warning-panel">
+       <h4>⚠️ Aviso de Responsabilidad Técnico:</h4>
+       <p>
+         Toda herramienta cuantitativa posee un margen de error estadístico intrínseco. Los algoritmos pueden fallar o sesgarse por factores externos del evaluado. <strong>Este sistema NO emite [...]
+       </p>
+     </section>
+   </div>
 
 </body>
 </html>
